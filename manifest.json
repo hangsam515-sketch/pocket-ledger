@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Pocket Ledger - Personal Finance",
   "short_name": "Pocket Ledger",
-  "description": "簡潔的個人收入與支出記帳工具",
+  "description": "個人收入、支出及帳戶管理工具",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
