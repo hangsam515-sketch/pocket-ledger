@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Pocket Ledger V1.4</title>
+<title>Pocket Ledger V1.5.1</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#7c879b;--line:#edf0f5;--blue:#4169e1;--green:#169b72;--red:#e05b67;--shadow:0 8px 28px rgba(28,42,75,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding-bottom:88px}.app{max-width:520px;margin:auto;min-height:100vh}.top{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:800}.brand span{color:var(--blue)}.month-pill{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 12px;color:#536078;font-size:12px}main{padding:8px 16px 24px}.page{display:none}.page.active{display:block}.greeting{font-size:13px;color:var(--muted);margin:2px 4px 12px}.balance{background:linear-gradient(135deg,#3558cf,#6485f0);color:white;border-radius:23px;padding:20px;box-shadow:0 12px 26px #4169e133}.balance-label{font-size:12px;opacity:.82}.balance-amount{font-size:32px;font-weight:800;margin:5px 0 18px}.balance-foot{display:flex;gap:22px}.balance-foot small{display:block;opacity:.75;font-size:11px;margin-bottom:4px}.balance-foot strong{font-size:14px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 12px}.section-head h3{font-size:15px;margin:0}.subtle{font-size:12px;color:var(--muted)}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{background:#fff;border-radius:16px;padding:14px 10px;box-shadow:var(--shadow);text-align:center}.quick .ico{font-size:20px}.quick b{display:block;font-size:12px;margin-top:6px}.quick small{font-size:10px;color:var(--muted)}.card{background:#fff;border-radius:18px;padding:15px;box-shadow:var(--shadow)}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon,.account-icon{width:40px;height:40px;border-radius:13px;background:#f1f4fa;display:grid;place-items:center;font-size:19px;flex-shrink:0}.tx-info{flex:1;min-width:0}.tx-info b{font-size:13px;display:block}.tx-info small{font-size:11px;color:var(--muted)}.tx-amount{font-size:13px;font-weight:750}.income{color:var(--green)}.expense{color:var(--red)}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fffffff5;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{border:0;background:none;color:#99a2b2;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}.tab .ico{font-size:18px}.tab.active{color:var(--blue);font-weight:750}.page-title{font-size:21px;font-weight:800;margin:8px 3px 15px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.filters input,.filters select,.field input,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 10px;font:inherit;font-size:12px;color:var(--ink);outline:none}.filters .wide{grid-column:1/-1}.filter-label{font-size:11px;color:var(--muted);margin:0 0 5px 3px}.summary-line{display:flex;justify-content:space-between;padding:12px 2px;font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);font-size:13px;padding:25px 8px}.add-fab{position:fixed;right:max(22px,calc((100vw - 480px)/2));bottom:92px;width:54px;height:54px;border:0;border-radius:18px;background:var(--blue);color:#fff;font-size:28px;box-shadow:0 8px 20px #4169e155;z-index:4}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:15px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:7px}.bar-row{margin:15px 0}.bar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.bar-bg{height:8px;background:#eff2f7;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--blue);border-radius:8px}.overlay{position:fixed;inset:0;background:#10182866;display:none;align-items:flex-end;justify-content:center;z-index:10}.overlay.show{display:flex}.sheet{background:#fff;width:min(520px,100%);border-radius:24px 24px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet h3{margin:0;font-size:17px}.close{border:0;background:#f1f3f8;border-radius:50%;width:32px;height:32px;font-size:18px}.type-switch{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f4f8;padding:4px;border-radius:12px;margin-bottom:14px}.type-switch button{border:0;padding:10px 4px;border-radius:9px;background:none;font-weight:700;color:var(--muted);font-size:12px}.type-switch button.selected{background:#fff;color:var(--blue);box-shadow:0 2px 8px #0000000c}.field{margin:11px 0}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px 3px}.field input,.field select{font-size:14px;padding:13px}.save,.primary{width:100%;border:0;border-radius:13px;padding:14px;background:var(--blue);color:#fff;font-weight:800;font-size:14px;margin-top:8px}.secondary{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--blue);font-weight:700;font-size:12px}.account-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.account-row:last-child{border:0}.account-meta{flex:1;min-width:0}.account-meta b{display:block;font-size:13px}.account-meta small{font-size:11px;color:var(--muted)}.account-balance{font-weight:800;font-size:13px;text-align:right}.account-total{background:linear-gradient(135deg,#3558cf,#6485f0);color:#fff;border-radius:18px;padding:17px;margin-bottom:12px}.account-total small{opacity:.8}.account-total strong{display:block;font-size:26px;margin-top:5px}.note{font-size:11px;color:var(--muted);line-height:1.6}.budget-row{padding:12px 0;border-bottom:1px solid var(--line)}.budget-row:last-child{border:0}.budget-row-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:7px}.budget-row input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-size:13px;margin-top:7px}.bar.warning{background:#e6a23c}.bar.over{background:var(--red)}.danger{color:var(--red);border:1px solid #f4d8dc;background:#fff;border-radius:12px;padding:11px 14px;font-size:12px}
@@ -18,6 +18,12 @@
 .dual-bar-track{height:7px;background:#eff2f7;border-radius:8px;overflow:hidden}
 .dual-bar-fill{height:100%;border-radius:8px}.dual-bar-fill.income-fill{background:var(--green)}.dual-bar-fill.expense-fill{background:var(--red)}
 .report-foot{font-size:10px;color:var(--muted);line-height:1.6;margin:10px 2px 0}
+
+.restore-preview{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#f8faff;font-size:12px;line-height:1.7}
+.restore-preview strong{display:block;margin-bottom:5px}
+.restore-preview .restore-error{color:var(--red)}
+.restore-preview .restore-success{color:var(--green)}
+#restoreButton:disabled{opacity:.45;cursor:not-allowed}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="brand">Pocket <span>Ledger</span></div><div class="month-pill" id="topMonth"></div></header>
@@ -62,7 +68,13 @@
 <p class="note">使用達 80% 時顯示注意提示；超過 100% 時顯示超支。預算不會限制新增交易。</p>
 </section>
 
-<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.4</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div><button class="secondary" onclick="exportJSON()">匯出完整 JSON 備份</button> <button class="secondary" onclick="exportCSV()">匯出交易 CSV</button><p class="note">建議定期匯出 JSON 備份，並妥善保存檔案。</p><button class="danger" onclick="resetData()">清除所有資料</button></div></section>
+<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.5.1</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div><button class="secondary" onclick="exportJSON()">匯出完整 JSON 備份</button> <button class="secondary" onclick="exportCSV()">匯出交易 CSV</button>
+<div class="section-head"><h3>匯入及還原備份</h3></div>
+<div class="field"><label for="backupFile">選擇 Pocket Ledger JSON 備份檔</label><input id="backupFile" type="file" accept=".json,application/json" style="width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;font:inherit;font-size:12px"></div>
+<div id="restorePreview" class="restore-preview"><p class="note">選擇 JSON 備份檔後，系統會先檢查格式並顯示資料摘要。確認前不會更改目前資料。</p></div>
+<button class="primary" id="restoreButton" type="button" disabled onclick="restoreBackup()">確認還原備份</button>
+<p class="note">還原會以備份內容取代目前帳戶、交易及預算。執行前會先下載目前資料作為安全備份。系統不會合併資料，避免重複匯入。</p>
+<p class="note">建議定期匯出 JSON 備份，並妥善保存檔案。</p><button class="danger" onclick="resetData()">清除所有資料</button></div></section>
 </main>
 <nav class="tabs"><button class="tab active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">⌂</span>總覽</button><button class="tab" data-page="accounts" onclick="showPage('accounts')"><span class="ico">▣</span>帳戶</button><button class="tab" data-page="records" onclick="showPage('records')"><span class="ico">☷</span>明細</button><button class="tab" data-page="statistics" onclick="showPage('statistics')"><span class="ico">▥</span>統計</button><button class="tab" data-page="budgets" onclick="showPage('budgets')"><span class="ico">◎</span>預算</button><button class="tab" data-page="settings" onclick="showPage('settings')"><span class="ico">⚙</span>設定</button></nav>
 <button class="add-fab" onclick="openTxForm()" aria-label="新增交易">＋</button></div>
@@ -147,7 +159,113 @@ document.getElementById("txForm").addEventListener("submit",e=>{e.preventDefault
 let editingId=null;function openAccountForm(a=null){editingId=a?.id||null;document.getElementById("accountFormTitle").textContent=a?"編輯帳戶":"新增帳戶";document.getElementById("accountName").value=a?.name||"";document.getElementById("accountType").value=a?.type||"cash";document.getElementById("openingBalance").value=a?.openingBalance??0;document.getElementById("accountOverlay").classList.add("show")}function closeAccountForm(){document.getElementById("accountOverlay").classList.remove("show")}function editAccount(id){let a=accounts.find(x=>x.id===id);if(a)openAccountForm(a)}
 document.getElementById("accountForm").addEventListener("submit",e=>{e.preventDefault();let name=document.getElementById("accountName").value.trim(),type=document.getElementById("accountType").value,openingBalance=Number(document.getElementById("openingBalance").value);if(!name||!Number.isFinite(openingBalance))return;if(editingId){let a=accounts.find(x=>x.id===editingId);a.name=name;a.type=type;a.openingBalance=openingBalance}else accounts.push({id:"acc-"+Date.now(),name,type,openingBalance});save();closeAccountForm();render()});
 ["filterMonth","filterType","filterAccount","filterSort"].forEach(id=>document.getElementById(id).addEventListener("change",renderRecords));document.getElementById("filterSearch").addEventListener("input",renderRecords);document.getElementById("statsMonth").addEventListener("change",renderStats);document.getElementById("filterMonth").value=month(today());document.getElementById("statsMonth").value=month(today());document.getElementById("budgetMonth").value=month(today());document.getElementById("budgetMonth").addEventListener("change",renderBudgets);
-function exportJSON(){let data={app:"Pocket Ledger",version:"1.4",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});download(blob,"pocket-ledger-backup.json")}
+
+let pendingBackup=null;
+function backupCountLabel(label,count){return `<div>${label}：<b>${count}</b></div>`}
+function validateBackup(data){
+ const errors=[];
+ if(!data||typeof data!=="object"||Array.isArray(data))return {ok:false,errors:["JSON 根節點必須是物件。"]};
+ if(data.app!=="Pocket Ledger")errors.push("備份來源不是 Pocket Ledger。");
+ if(!Array.isArray(data.accounts))errors.push("缺少有效的 accounts 帳戶陣列。");
+ if(!Array.isArray(data.transactions))errors.push("缺少有效的 transactions 交易陣列。");
+ if(data.budgets!==undefined&&(!data.budgets||typeof data.budgets!=="object"||Array.isArray(data.budgets)))errors.push("budgets 必須是物件。");
+ if(errors.length)return {ok:false,errors};
+
+ const accountIds=new Set();
+ data.accounts.forEach((a,i)=>{
+  if(!a||typeof a!=="object"){errors.push(`第 ${i+1} 個帳戶格式錯誤。`);return}
+  if(a.id===undefined||a.id===null||String(a.id)==="")errors.push(`第 ${i+1} 個帳戶缺少 ID。`);
+  else if(accountIds.has(String(a.id)))errors.push(`帳戶 ID 重複：${a.id}`);
+  else accountIds.add(String(a.id));
+  if(typeof a.name!=="string"||!a.name.trim())errors.push(`第 ${i+1} 個帳戶名稱無效。`);
+  if(!["cash","bank","ewallet","other"].includes(a.type))errors.push(`第 ${i+1} 個帳戶類型無效。`);
+  if(!Number.isFinite(Number(a.openingBalance)))errors.push(`第 ${i+1} 個帳戶期初餘額無效。`);
+ });
+
+ const transactionIds=new Set();
+ data.transactions.forEach((t,i)=>{
+  if(!t||typeof t!=="object"){errors.push(`第 ${i+1} 筆交易格式錯誤。`);return}
+  if(t.id===undefined||t.id===null||String(t.id)==="")errors.push(`第 ${i+1} 筆交易缺少 ID。`);
+  else if(transactionIds.has(String(t.id)))errors.push(`交易 ID 重複：${t.id}`);
+  else transactionIds.add(String(t.id));
+  if(!["income","expense","transfer"].includes(t.type))errors.push(`第 ${i+1} 筆交易類型無效。`);
+  if(!(Number(t.amount)>0)||!Number.isFinite(Number(t.amount)))errors.push(`第 ${i+1} 筆交易金額必須大於 0。`);
+  if(typeof t.date!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(t.date)||Number.isNaN(Date.parse(t.date)))errors.push(`第 ${i+1} 筆交易日期無效。`);
+  if(!accountIds.has(String(t.accountId)))errors.push(`第 ${i+1} 筆交易引用了不存在的帳戶。`);
+  if(t.type==="transfer"){
+   if(!t.toAccountId||!accountIds.has(String(t.toAccountId)))errors.push(`第 ${i+1} 筆轉帳的轉入帳戶不存在。`);
+   if(String(t.accountId)===String(t.toAccountId))errors.push(`第 ${i+1} 筆轉帳的來源及目的帳戶相同。`);
+  }
+ });
+ const budgets=data.budgets||{};
+ Object.entries(budgets).forEach(([m,b])=>{
+  if(!/^\\d{4}-\\d{2}$/.test(m))errors.push(`預算月份格式無效：${m}`);
+  if(!b||typeof b!=="object"||Array.isArray(b))errors.push(`月份 ${m} 的預算資料格式錯誤。`);
+  else{
+   if(b.total!==undefined&&(!Number.isFinite(Number(b.total))||Number(b.total)<0))errors.push(`月份 ${m} 的總預算無效。`);
+   if(b.categories!==undefined&&(!b.categories||typeof b.categories!=="object"||Array.isArray(b.categories)))errors.push(`月份 ${m} 的分類預算格式錯誤。`);
+   if(b.categories&&typeof b.categories==="object")Object.entries(b.categories).forEach(([c,n])=>{if(!Number.isFinite(Number(n))||Number(n)<0)errors.push(`月份 ${m} 的分類「${c}」預算無效。`)});
+  }
+ });
+ return {ok:errors.length===0,errors};
+}
+function showRestorePreview(result,data){
+ const box=document.getElementById("restorePreview"),button=document.getElementById("restoreButton");
+ if(!result.ok){
+  pendingBackup=null;button.disabled=true;
+  box.innerHTML='<strong class="restore-error">備份檢查未通過</strong>'+result.errors.slice(0,8).map(x=>`<div>• ${esc(x)}</div>`).join("")+(result.errors.length>8?`<div>另有 ${result.errors.length-8} 個問題。</div>`:"")+'<p class="note">目前資料沒有變更。請選擇有效的 Pocket Ledger JSON 備份。</p>';
+  return;
+ }
+ pendingBackup={accounts:data.accounts,transactions:data.transactions,budgets:data.budgets||{}};
+ button.disabled=false;
+ const transferCount=data.transactions.filter(t=>t.type==="transfer").length;
+ const budgetCount=Object.keys(data.budgets||{}).length;
+ box.innerHTML='<strong class="restore-success">備份檔案檢查通過</strong>'+
+  backupCountLabel("帳戶",data.accounts.length)+backupCountLabel("交易",data.transactions.length)+
+  backupCountLabel("其中轉帳",transferCount)+backupCountLabel("有預算設定的月份",budgetCount)+
+  `<div>備份版本：${esc(String(data.version||"未標示"))}</div>`+
+  `<div>備份時間：${esc(String(data.exportedAt||"未標示"))}</div>`+
+  '<p class="note">還原將以這份備份完整取代目前資料。按下確認後，系統會先下載目前資料備份。</p>';
+}
+document.getElementById("backupFile").addEventListener("change",async event=>{
+ const file=event.target.files?.[0];
+ pendingBackup=null;document.getElementById("restoreButton").disabled=true;
+ if(!file){document.getElementById("restorePreview").innerHTML='<p class="note">尚未選擇備份檔。</p>';return}
+ if(file.size>10*1024*1024){showRestorePreview({ok:false,errors:["檔案超過 10 MB，請選擇較小的備份檔。"]},null);return}
+ try{
+  const textContent=await file.text(),data=JSON.parse(textContent),result=validateBackup(data);
+  showRestorePreview(result,data);
+ }catch(err){showRestorePreview({ok:false,errors:["無法讀取 JSON 檔案，請確認檔案沒有損毀。"]},null)}
+});
+function restoreBackup(){
+ if(!pendingBackup)return;
+ const next=pendingBackup;
+ if(!confirm(`確定還原這份備份？\\n\\n帳戶：${next.accounts.length} 個\\n交易：${next.transactions.length} 筆\\n預算月份：${Object.keys(next.budgets).length} 個\\n\\n目前資料會先自動下載備份，然後由這份檔案取代。`))return;
+ const current={
+  accounts:localStorage.getItem("pocketLedgerAccounts"),
+  transactions:localStorage.getItem("pocketLedgerTx"),
+  budgets:localStorage.getItem("pocketLedgerBudgets")
+ };
+ try{
+  const emergency={app:"Pocket Ledger",version:"1.5.1-pre-restore",exportedAt:new Date().toISOString(),
+   accounts,transactions:tx,budgets};
+  download(new Blob([JSON.stringify(emergency,null,2)],{type:"application/json"}),"pocket-ledger-pre-restore-backup.json");
+  localStorage.setItem("pocketLedgerAccounts",JSON.stringify(next.accounts));
+  localStorage.setItem("pocketLedgerTx",JSON.stringify(next.transactions));
+  localStorage.setItem("pocketLedgerBudgets",JSON.stringify(next.budgets));
+  alert("備份還原成功！Pocket Ledger 將重新載入。");
+  location.reload();
+ }catch(err){
+  try{
+   if(current.accounts===null)localStorage.removeItem("pocketLedgerAccounts");else localStorage.setItem("pocketLedgerAccounts",current.accounts);
+   if(current.transactions===null)localStorage.removeItem("pocketLedgerTx");else localStorage.setItem("pocketLedgerTx",current.transactions);
+   if(current.budgets===null)localStorage.removeItem("pocketLedgerBudgets");else localStorage.setItem("pocketLedgerBudgets",current.budgets);
+  }catch(rollbackError){console.error("Restore rollback failed:",rollbackError)}
+  alert("還原未能完成，系統已嘗試恢復原有資料。請檢查裝置儲存空間，並保留剛才下載的還原前備份。");
+ }
+}
+
+function exportJSON(){let data={app:"Pocket Ledger",version:"1.5.1",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});download(blob,"pocket-ledger-backup.json")}
 function exportCSV(){let rows=[["日期","類型","帳戶","轉入帳戶","分類","備註","金額"],...tx.map(t=>[t.date,{income:"收入",expense:"支出",transfer:"轉帳"}[t.type],accountName(t.accountId),t.toAccountId?accountName(t.toAccountId):"",t.category||"",t.note||"",t.amount])];download(new Blob(["\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n")],{type:"text/csv;charset=utf-8"}),"pocket-ledger.csv")}
 function download(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function resetData(){if(confirm("確定清除所有帳戶及交易資料？此操作無法復原。")){localStorage.removeItem("pocketLedgerAccounts");localStorage.removeItem("pocketLedgerTx");localStorage.removeItem("pocketLedgerBudgets");location.reload()}}
