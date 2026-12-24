@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Pocket Ledger V1.5.2.1</title>
+<title>Pocket Ledger V1.5.3</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#7c879b;--line:#edf0f5;--blue:#4169e1;--green:#169b72;--red:#e05b67;--shadow:0 8px 28px rgba(28,42,75,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding-bottom:88px}.app{max-width:520px;margin:auto;min-height:100vh}.top{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:800}.brand span{color:var(--blue)}.month-pill{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 12px;color:#536078;font-size:12px}main{padding:8px 16px 24px}.page{display:none}.page.active{display:block}.greeting{font-size:13px;color:var(--muted);margin:2px 4px 12px}.balance{background:linear-gradient(135deg,#3558cf,#6485f0);color:white;border-radius:23px;padding:20px;box-shadow:0 12px 26px #4169e133}.balance-label{font-size:12px;opacity:.82}.balance-amount{font-size:32px;font-weight:800;margin:5px 0 18px}.balance-foot{display:flex;gap:22px}.balance-foot small{display:block;opacity:.75;font-size:11px;margin-bottom:4px}.balance-foot strong{font-size:14px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 12px}.section-head h3{font-size:15px;margin:0}.subtle{font-size:12px;color:var(--muted)}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{background:#fff;border-radius:16px;padding:14px 10px;box-shadow:var(--shadow);text-align:center}.quick .ico{font-size:20px}.quick b{display:block;font-size:12px;margin-top:6px}.quick small{font-size:10px;color:var(--muted)}.card{background:#fff;border-radius:18px;padding:15px;box-shadow:var(--shadow)}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon,.account-icon{width:40px;height:40px;border-radius:13px;background:#f1f4fa;display:grid;place-items:center;font-size:19px;flex-shrink:0}.tx-info{flex:1;min-width:0}.tx-info b{font-size:13px;display:block}.tx-info small{font-size:11px;color:var(--muted)}.tx-amount{font-size:13px;font-weight:750}.income{color:var(--green)}.expense{color:var(--red)}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fffffff5;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{border:0;background:none;color:#99a2b2;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}.tab .ico{font-size:18px}.tab.active{color:var(--blue);font-weight:750}.page-title{font-size:21px;font-weight:800;margin:8px 3px 15px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.filters input,.filters select,.field input,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 10px;font:inherit;font-size:12px;color:var(--ink);outline:none}.filters .wide{grid-column:1/-1}.filter-label{font-size:11px;color:var(--muted);margin:0 0 5px 3px}.summary-line{display:flex;justify-content:space-between;padding:12px 2px;font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);font-size:13px;padding:25px 8px}.add-fab{position:fixed;right:max(22px,calc((100vw - 480px)/2));bottom:92px;width:54px;height:54px;border:0;border-radius:18px;background:var(--blue);color:#fff;font-size:28px;box-shadow:0 8px 20px #4169e155;z-index:4}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:15px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:7px}.bar-row{margin:15px 0}.bar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.bar-bg{height:8px;background:#eff2f7;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--blue);border-radius:8px}.overlay{position:fixed;inset:0;background:#10182866;display:none;align-items:flex-end;justify-content:center;z-index:10}.overlay.show{display:flex}.sheet{background:#fff;width:min(520px,100%);border-radius:24px 24px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet h3{margin:0;font-size:17px}.close{border:0;background:#f1f3f8;border-radius:50%;width:32px;height:32px;font-size:18px}.type-switch{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f4f8;padding:4px;border-radius:12px;margin-bottom:14px}.type-switch button{border:0;padding:10px 4px;border-radius:9px;background:none;font-weight:700;color:var(--muted);font-size:12px}.type-switch button.selected{background:#fff;color:var(--blue);box-shadow:0 2px 8px #0000000c}.field{margin:11px 0}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px 3px}.field input,.field select{font-size:14px;padding:13px}.save,.primary{width:100%;border:0;border-radius:13px;padding:14px;background:var(--blue);color:#fff;font-weight:800;font-size:14px;margin-top:8px}.secondary{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--blue);font-weight:700;font-size:12px}.account-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.account-row:last-child{border:0}.account-meta{flex:1;min-width:0}.account-meta b{display:block;font-size:13px}.account-meta small{font-size:11px;color:var(--muted)}.account-balance{font-weight:800;font-size:13px;text-align:right}.account-total{background:linear-gradient(135deg,#3558cf,#6485f0);color:#fff;border-radius:18px;padding:17px;margin-bottom:12px}.account-total small{opacity:.8}.account-total strong{display:block;font-size:26px;margin-top:5px}.note{font-size:11px;color:var(--muted);line-height:1.6}.budget-row{padding:12px 0;border-bottom:1px solid var(--line)}.budget-row:last-child{border:0}.budget-row-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:7px}.budget-row input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-size:13px;margin-top:7px}.bar.warning{background:#e6a23c}.bar.over{background:var(--red)}.danger{color:var(--red);border:1px solid #f4d8dc;background:#fff;border-radius:12px;padding:11px 14px;font-size:12px}
@@ -27,6 +27,16 @@
 
 .restore-protection-note{margin:12px 0;padding:11px 12px;border-radius:12px;background:#eef6ff;border:1px solid #d8e8fb;font-size:12px;line-height:1.6}
 .restore-protection-note p{margin:5px 0 0}
+
+.backup-status{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#f8faff}
+.backup-status.warn{background:#fff8ed;border-color:#f2dfbd}
+.backup-status.good{background:#f0faf6;border-color:#d4eee3}
+.backup-status b{font-size:13px;display:block;margin-bottom:4px}
+.backup-history-item{padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
+.backup-history-item:last-child{border-bottom:0}
+.backup-history-item strong{display:block;font-size:12px;margin-bottom:3px}
+.backup-history-item small{color:var(--muted);font-size:11px;line-height:1.5}
+.backup-actions-note{font-size:11px;color:var(--muted);line-height:1.55}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="brand">Pocket <span>Ledger</span></div><div class="month-pill" id="topMonth"></div></header>
@@ -71,14 +81,26 @@
 <p class="note">使用達 80% 時顯示注意提示；超過 100% 時顯示超支。預算不會限制新增交易。</p>
 </section>
 
-<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.5.2.1</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div><button class="secondary" onclick="exportJSON()">匯出完整 JSON 備份</button> <button class="secondary" onclick="exportCSV()">匯出交易 CSV</button>
+<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.5.3</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div>
+<div id="backupReminder" class="backup-status warn"><b>備份狀態</b><span class="note">正在檢查備份紀錄…</span></div>
+<div class="card" style="padding:12px;margin:10px 0;box-shadow:none;border:1px solid var(--line)">
+ <div class="section-head" style="margin:0 0 8px"><h3>目前資料摘要</h3><span class="subtle">即時資料</span></div>
+ <div id="backupDataSummary" class="subtle">正在讀取…</div>
+</div>
+<button class="secondary" onclick="exportJSON()">匯出完整 JSON 備份</button> <button class="secondary" onclick="exportCSV()">匯出交易 CSV</button>
 <div class="section-head"><h3>匯入及還原備份</h3></div>
 <div class="field"><label for="backupFile">選擇 Pocket Ledger JSON 備份檔</label><input id="backupFile" type="file" accept=".json,application/json" style="width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;font:inherit;font-size:12px"></div>
 <div class="restore-protection-note"><b>備份完整性保護</b><p class="note">V1.5.2 匯出的備份會附帶 SHA-256 校驗碼。匯入時會重新計算並比對，協助識別檔案損壞或內容被修改。</p></div>
 <div id="restorePreview" class="restore-preview"><p class="note">選擇 JSON 備份檔後，系統會先檢查格式並顯示資料摘要。確認前不會更改目前資料。</p></div>
 <button class="primary" id="restoreButton" type="button" disabled onclick="restoreBackup()">確認還原備份</button>
 <p class="note">還原會以備份內容取代目前帳戶、交易及預算。執行前會先下載目前資料作為安全備份。系統不會合併資料，避免重複匯入。</p>
-<p class="note">建議定期匯出 JSON 備份，並妥善保存檔案。</p><button class="danger" onclick="resetData()">清除所有資料</button></div></section>
+
+<div class="section-head"><h3>備份活動紀錄</h3><span class="subtle">最近 20 筆</span></div>
+<div class="card" style="padding:12px;box-shadow:none;border:1px solid var(--line)">
+ <div id="backupHistoryList"><p class="note">尚無備份活動紀錄。</p></div>
+</div>
+<p class="backup-actions-note">紀錄只保存在目前裝置的瀏覽器中，不代表備份檔案仍存在或已成功儲存。請將 JSON 備份另存到安全位置；備份紀錄不會隨 JSON 匯出，也不會自動同步到其他裝置。</p>
+<button class="danger" onclick="resetData()">清除所有資料</button></div></section>
 </main>
 <nav class="tabs"><button class="tab active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">⌂</span>總覽</button><button class="tab" data-page="accounts" onclick="showPage('accounts')"><span class="ico">▣</span>帳戶</button><button class="tab" data-page="records" onclick="showPage('records')"><span class="ico">☷</span>明細</button><button class="tab" data-page="statistics" onclick="showPage('statistics')"><span class="ico">▥</span>統計</button><button class="tab" data-page="budgets" onclick="showPage('budgets')"><span class="ico">◎</span>預算</button><button class="tab" data-page="settings" onclick="showPage('settings')"><span class="ico">⚙</span>設定</button></nav>
 <button class="add-fab" onclick="openTxForm()" aria-label="新增交易">＋</button></div>
@@ -281,10 +303,11 @@ async function restoreBackup(){
  const button=document.getElementById("restoreButton");
  button.disabled=true;button.textContent="正在建立還原前備份…";
  try{
-  const emergencyData={app:"Pocket Ledger",version:"1.5.2.1-pre-restore",exportedAt:new Date().toISOString(),
+  const emergencyData={app:"Pocket Ledger",version:"1.5.3-pre-restore",exportedAt:new Date().toISOString(),
    accounts,transactions:tx,budgets};
   const protectedEmergency=await createProtectedBackup(emergencyData);
   download(new Blob([JSON.stringify(protectedEmergency,null,2)],{type:"application/json"}),"pocket-ledger-pre-restore-backup.json");
+  saveBackupHistory({action:"pre-restore",version:"1.5.3",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
   await new Promise(resolve=>setTimeout(resolve,500));
 
   const accountJSON=JSON.stringify(next.accounts),txJSON=JSON.stringify(next.transactions),budgetJSON=JSON.stringify(next.budgets);
@@ -296,6 +319,7 @@ async function restoreBackup(){
      localStorage.getItem("pocketLedgerTx")!==txJSON||
      localStorage.getItem("pocketLedgerBudgets")!==budgetJSON)throw new Error("寫入後資料驗證不一致。");
 
+  saveBackupHistory({action:"restore",version:next.version||"舊版",accounts:next.accounts.length,transactions:next.transactions.length,budgets:Object.keys(next.budgets||{}).length,integrity:next.checksum?"verified":"legacy"});
   alert("備份還原成功，資料寫入及回讀驗證均已通過。Pocket Ledger 將重新載入。");
   location.reload();
  }catch(err){
@@ -309,13 +333,58 @@ async function restoreBackup(){
  }
 }
 
+
+const BACKUP_HISTORY_KEY="pocketLedgerBackupHistory";
+function readBackupHistory(){
+ try{const value=JSON.parse(localStorage.getItem(BACKUP_HISTORY_KEY)||"[]");return Array.isArray(value)?value:[]}
+ catch(e){return []}
+}
+function saveBackupHistory(entry){
+ const history=readBackupHistory();
+ history.unshift({...entry,id:Date.now()+Math.random(),at:new Date().toISOString()});
+ localStorage.setItem(BACKUP_HISTORY_KEY,JSON.stringify(history.slice(0,20)));
+ renderBackupManagement();
+}
+function formatBackupDate(value){
+ const d=new Date(value);
+ if(Number.isNaN(d.getTime()))return "日期未知";
+ return d.toLocaleString("zh-TW",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+}
+function renderBackupManagement(){
+ const summary=document.getElementById("backupDataSummary");
+ const reminder=document.getElementById("backupReminder");
+ const list=document.getElementById("backupHistoryList");
+ if(!summary||!reminder||!list)return;
+ const budgetMonths=Object.keys(budgets||{}).length;
+ const transfers=(tx||[]).filter(t=>t.type==="transfer").length;
+ summary.innerHTML=`帳戶：<b>${(accounts||[]).length}</b> 個　交易：<b>${(tx||[]).length}</b> 筆（轉帳 ${transfers} 筆）<br>預算月份：<b>${budgetMonths}</b> 個`;
+ const history=readBackupHistory();
+ const latestExport=history.find(item=>item.action==="export");
+ if(!latestExport){
+  reminder.className="backup-status warn";
+  reminder.innerHTML="<b>尚未有備份匯出紀錄</b><span class='note'>建議現在下載一份完整 JSON 備份，並將檔案保存到安全位置。</span>";
+ }else{
+  const days=Math.max(0,Math.floor((Date.now()-new Date(latestExport.at).getTime())/86400000));
+  const due=days>=7;
+  reminder.className="backup-status "+(due?"warn":"good");
+  reminder.innerHTML=`<b>${due?"建議更新備份":"最近一次備份匯出"}</b><span class="note">${formatBackupDate(latestExport.at)}（約 ${days} 天前）。${due?"已達 7 天提醒週期，建議重新匯出。":"建議至少每 7 天建立一次新備份。"} 請確認下載檔案已妥善保存。</span>`;
+ }
+ if(!history.length){list.innerHTML="<p class='note'>尚無備份活動紀錄。匯出或成功還原備份後，紀錄會顯示在這裡。</p>";return}
+ list.innerHTML=history.map(item=>{
+  const title=item.action==="export"?"JSON 備份匯出":item.action==="restore"?"備份還原成功":item.action==="pre-restore"?"還原前安全備份":"備份活動";
+  const integrity=item.integrity==="verified"?"SHA-256 驗證通過":item.integrity==="legacy"?"舊版備份（無校驗碼）":"完整性資訊未提供";
+  return `<div class="backup-history-item"><strong>${title}</strong><small>${formatBackupDate(item.at)}<br>版本：${item.version||"未知"}　帳戶：${item.accounts??"-"} 個　交易：${item.transactions??"-"} 筆　預算月份：${item.budgets??"-"} 個<br>${item.action==="export"?"已建立備份並觸發瀏覽器下載；請自行確認檔案已保存。":integrity}</small></div>`;
+ }).join("");
+}
+
 async function exportJSON(){
  const button=document.querySelector('button[onclick="exportJSON()"]');
  if(button){button.disabled=true;button.textContent="正在建立安全備份…"}
  try{
-  const data={app:"Pocket Ledger",version:"1.5.2.1",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets};
+  const data={app:"Pocket Ledger",version:"1.5.3",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets};
   const protectedData=await createProtectedBackup(data);
   download(new Blob([JSON.stringify(protectedData,null,2)],{type:"application/json"}),"pocket-ledger-backup.json");
+  saveBackupHistory({action:"export",version:"1.5.3",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
  }catch(err){alert("無法建立完整性備份："+(err.message||"未知錯誤"))}
  finally{if(button){button.disabled=false;button.textContent="匯出完整 JSON 備份"}}
 }
@@ -324,6 +393,7 @@ function download(blob,name){let a=document.createElement("a");a.href=URL.create
 function resetData(){if(confirm("確定清除所有帳戶及交易資料？此操作無法復原。")){localStorage.removeItem("pocketLedgerAccounts");localStorage.removeItem("pocketLedgerTx");localStorage.removeItem("pocketLedgerBudgets");location.reload()}}
 if(!localStorage.getItem("pocketLedgerAccounts"))save();
 render();
+renderBackupManagement();
 if("serviceWorker"in navigator&&location.protocol==="https:"){
  addEventListener("load",async()=>{
   try{
