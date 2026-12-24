@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Pocket Ledger V1.5.5</title>
+<title>Pocket Ledger V1.6</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#7c879b;--line:#edf0f5;--blue:#4169e1;--green:#169b72;--red:#e05b67;--shadow:0 8px 28px rgba(28,42,75,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding-bottom:88px}.app{max-width:520px;margin:auto;min-height:100vh}.top{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:800}.brand span{color:var(--blue)}.month-pill{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 12px;color:#536078;font-size:12px}main{padding:8px 16px 24px}.page{display:none}.page.active{display:block}.greeting{font-size:13px;color:var(--muted);margin:2px 4px 12px}.balance{background:linear-gradient(135deg,#3558cf,#6485f0);color:white;border-radius:23px;padding:20px;box-shadow:0 12px 26px #4169e133}.balance-label{font-size:12px;opacity:.82}.balance-amount{font-size:32px;font-weight:800;margin:5px 0 18px}.balance-foot{display:flex;gap:22px}.balance-foot small{display:block;opacity:.75;font-size:11px;margin-bottom:4px}.balance-foot strong{font-size:14px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 12px}.section-head h3{font-size:15px;margin:0}.subtle{font-size:12px;color:var(--muted)}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{background:#fff;border-radius:16px;padding:14px 10px;box-shadow:var(--shadow);text-align:center}.quick .ico{font-size:20px}.quick b{display:block;font-size:12px;margin-top:6px}.quick small{font-size:10px;color:var(--muted)}.card{background:#fff;border-radius:18px;padding:15px;box-shadow:var(--shadow)}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon,.account-icon{width:40px;height:40px;border-radius:13px;background:#f1f4fa;display:grid;place-items:center;font-size:19px;flex-shrink:0}.tx-info{flex:1;min-width:0}.tx-info b{font-size:13px;display:block}.tx-info small{font-size:11px;color:var(--muted)}.tx-amount{font-size:13px;font-weight:750}.income{color:var(--green)}.expense{color:var(--red)}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fffffff5;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{border:0;background:none;color:#99a2b2;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}.tab .ico{font-size:18px}.tab.active{color:var(--blue);font-weight:750}.page-title{font-size:21px;font-weight:800;margin:8px 3px 15px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.filters input,.filters select,.field input,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 10px;font:inherit;font-size:12px;color:var(--ink);outline:none}.filters .wide{grid-column:1/-1}.filter-label{font-size:11px;color:var(--muted);margin:0 0 5px 3px}.summary-line{display:flex;justify-content:space-between;padding:12px 2px;font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);font-size:13px;padding:25px 8px}.add-fab{position:fixed;right:max(22px,calc((100vw - 480px)/2));bottom:92px;width:54px;height:54px;border:0;border-radius:18px;background:var(--blue);color:#fff;font-size:28px;box-shadow:0 8px 20px #4169e155;z-index:4}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:15px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:7px}.bar-row{margin:15px 0}.bar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.bar-bg{height:8px;background:#eff2f7;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--blue);border-radius:8px}.overlay{position:fixed;inset:0;background:#10182866;display:none;align-items:flex-end;justify-content:center;z-index:10}.overlay.show{display:flex}.sheet{background:#fff;width:min(520px,100%);border-radius:24px 24px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet h3{margin:0;font-size:17px}.close{border:0;background:#f1f3f8;border-radius:50%;width:32px;height:32px;font-size:18px}.type-switch{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f4f8;padding:4px;border-radius:12px;margin-bottom:14px}.type-switch button{border:0;padding:10px 4px;border-radius:9px;background:none;font-weight:700;color:var(--muted);font-size:12px}.type-switch button.selected{background:#fff;color:var(--blue);box-shadow:0 2px 8px #0000000c}.field{margin:11px 0}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px 3px}.field input,.field select{font-size:14px;padding:13px}.save,.primary{width:100%;border:0;border-radius:13px;padding:14px;background:var(--blue);color:#fff;font-weight:800;font-size:14px;margin-top:8px}.secondary{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--blue);font-weight:700;font-size:12px}.account-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.account-row:last-child{border:0}.account-meta{flex:1;min-width:0}.account-meta b{display:block;font-size:13px}.account-meta small{font-size:11px;color:var(--muted)}.account-balance{font-weight:800;font-size:13px;text-align:right}.account-total{background:linear-gradient(135deg,#3558cf,#6485f0);color:#fff;border-radius:18px;padding:17px;margin-bottom:12px}.account-total small{opacity:.8}.account-total strong{display:block;font-size:26px;margin-top:5px}.note{font-size:11px;color:var(--muted);line-height:1.6}.budget-row{padding:12px 0;border-bottom:1px solid var(--line)}.budget-row:last-child{border:0}.budget-row-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:7px}.budget-row input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-size:13px;margin-top:7px}.bar.warning{background:#e6a23c}.bar.over{background:var(--red)}.danger{color:var(--red);border:1px solid #f4d8dc;background:#fff;border-radius:12px;padding:11px 14px;font-size:12px}
@@ -41,6 +41,17 @@
 .tx-actions{display:flex;gap:6px;margin-top:6px}
 .tx-action{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-size:10px;color:var(--blue);font-weight:700}
 .tx-action.delete{color:var(--red);border-color:#f4d8dc}
+
+.savings-row{padding:9px 0;border-bottom:1px solid var(--line)}
+.savings-row:last-child{border-bottom:0}
+.savings-row-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-bottom:5px}
+.savings-track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.savings-fill{height:100%;border-radius:99px}
+.insight-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.55}
+.insight-item:last-child{border-bottom:0}
+.insight-item b{display:block;margin-bottom:3px}
+.insight-positive{color:var(--green)}
+.insight-warning{color:var(--red)}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="brand">Pocket <span>Ledger</span></div><div class="month-pill" id="topMonth"></div></header>
@@ -66,11 +77,15 @@
  <div class="stat"><small>本月淨儲蓄</small><strong id="statSavings">RM 0.00</strong></div>
  <div class="stat"><small>儲蓄率</small><strong id="statSavingsRate">—</strong></div>
 </div>
-<div class="report-section"><div class="section-head"><h3>每月收入與支出</h3><span class="subtle">最近 6 個月</span></div>
+<div class="report-section"><div class="section-head"><h3>每月收入與支出</h3><span class="subtle">最近 12 個月</span></div>
  <div class="card"><div id="monthlyTrend" class="report-bars"></div><p class="report-foot">綠色代表收入，紅色代表支出。帳戶之間的轉帳不會計入收入或支出。</p></div></div>
 <div class="report-section"><div class="section-head"><h3>月份比較</h3><span class="subtle">與上月比較</span></div>
  <div class="card"><table class="report-table"><thead><tr><th>項目</th><th>本月</th><th>上月</th><th>差額</th></tr></thead><tbody id="monthComparison"></tbody></table></div></div>
 <div class="report-section"><div class="section-head"><h3>支出分類分析</h3></div><div class="card" id="categoryBars"></div></div>
+<div class="report-section"><div class="section-head"><h3>儲蓄趨勢</h3><span class="subtle">最近 12 個月</span></div>
+ <div class="card"><div id="savingsTrend" class="savings-trend"></div><p class="report-foot">淨儲蓄 = 收入 − 支出。正數代表有結餘，負數代表支出高於收入。</p></div></div>
+<div class="report-section"><div class="section-head"><h3>財務洞察</h3><span class="subtle">依所選月份自動分析</span></div>
+ <div class="card" id="financialInsights"><p class="note">正在分析…</p></div></div>
 <div class="report-section"><div class="section-head"><h3>現金流量報表</h3></div>
  <div class="card"><div class="summary-line"><span>現金流入（收入）</span><b class="income" id="cashInflow">RM 0.00</b></div>
  <div class="summary-line"><span>現金流出（支出）</span><b class="expense" id="cashOutflow">RM 0.00</b></div>
@@ -89,7 +104,7 @@
 <p class="note">使用達 80% 時顯示注意提示；超過 100% 時顯示超支。預算不會限制新增交易。</p>
 </section>
 
-<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.5.5</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div>
+<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.6</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div>
 <div id="backupReminder" class="backup-status warn"><b>備份狀態</b><span class="note">正在檢查備份紀錄…</span></div>
 <div class="card" style="padding:12px;margin:10px 0;box-shadow:none;border:1px solid var(--line)">
  <div class="section-head" style="margin:0 0 8px"><h3>目前資料摘要</h3><span class="subtle">即時資料</span></div>
@@ -182,10 +197,37 @@ function renderStats(){
  const comparison=[["收入",v.inc,pv.inc],["支出",v.exp,pv.exp],["淨儲蓄",savings,pv.inc-pv.exp]];
  document.getElementById("monthComparison").innerHTML=comparison.map(([label,current,prior])=>`<tr><td>${label}</td><td>${money(current)}</td><td>${money(prior)}</td><td class="${current-prior>=0?"income":"expense"}">${current-prior>0?"+":""}${money(current-prior)}</td></tr>`).join("");
 
- const months=Array.from({length:6},(_,i)=>shiftMonth(m,i-5));
+ const months=Array.from({length:12},(_,i)=>shiftMonth(m,i-11));
  const series=months.map(value=>({value,...monthTotals(value)}));
  const peak=Math.max(1,...series.flatMap(x=>[x.inc,x.exp]));
  document.getElementById("monthlyTrend").innerHTML=series.map(x=>`<div><div class="report-month"><span>${monthLabel(x.value)}</span><span>淨額 ${money(x.inc-x.exp)}</span></div><div class="dual-bars"><div class="dual-bar-line"><span>收入</span><div class="dual-bar-track"><div class="dual-bar-fill income-fill" style="width:${x.inc/peak*100}%"></div></div><b>${money(x.inc)}</b></div><div class="dual-bar-line"><span>支出</span><div class="dual-bar-track"><div class="dual-bar-fill expense-fill" style="width:${x.exp/peak*100}%"></div></div><b>${money(x.exp)}</b></div></div></div>`).join("");
+ const savingsSeries=series.map(x=>({...x,net:x.inc-x.exp}));
+ const maxNet=Math.max(1,...savingsSeries.map(x=>Math.abs(x.net)));
+ document.getElementById("savingsTrend").innerHTML=savingsSeries.map(x=>`<div class="savings-row"><div class="savings-row-top"><span>${monthLabel(x.value)}</span><b class="${x.net>=0?"income":"expense"}">${x.net>0?"+":""}${money(x.net)}</b></div><div class="savings-track"><div class="savings-fill ${x.net>=0?"income-fill":"expense-fill"}" style="width:${Math.abs(x.net)/maxNet*100}%"></div></div></div>`).join("");
+
+ const insightParts=[]; const spentForInsights=list=>list.reduce((sum,t)=>sum+t.amount,0);
+ const changeText=(label,current,prior)=>{
+  if(prior===0&&current===0)return `${label}：本月及上月均沒有記錄。`;
+  if(prior===0)return `${label}：本月為 ${money(current)}，上月沒有記錄。`;
+  const diff=current-prior,pct=diff/prior*100;
+  return `${label}：較上月${diff>0?"增加":diff<0?"減少":"沒有變化"} ${money(Math.abs(diff))}（${Math.abs(pct).toFixed(1)}%）。`;
+ };
+ insightParts.push({title:"收入變化",body:changeText("本月收入",v.inc,pv.inc),kind:v.inc>=pv.inc?"positive":"normal"});
+ insightParts.push({title:"支出變化",body:changeText("本月支出",v.exp,pv.exp),kind:v.exp>pv.exp?"warning":"positive"});
+ insightParts.push({title:"本月儲蓄",body:`本月淨儲蓄為 ${money(savings)}；${rate===null?"目前沒有收入資料，無法計算儲蓄率。":`儲蓄率為 ${rate.toFixed(1)}%。`}`,kind:savings>=0?"positive":"warning"});
+ if(rows.length){
+  const top=rows[0],share=spentForInsights(ex)>0?top[1]/spentForInsights(ex)*100:0;
+  insightParts.push({title:"最大支出分類",body:`${top[0]} 是本月支出最高的分類，金額 ${money(top[1])}，佔本月支出 ${share.toFixed(1)}%。`,kind:"normal"});
+ }
+ const largest=ex.slice().sort((a,b)=>b.amount-a.amount)[0];
+ if(largest)insightParts.push({title:"單筆最大支出",body:`${largest.date} · ${largest.category||"未分類"} · ${money(largest.amount)}${largest.note?" · "+esc(largest.note):""}`,kind:"normal"});
+ const sixMonths=series.slice(-6),monthsWithRecords=sixMonths.filter(x=>x.inc>0||x.exp>0);
+ if(monthsWithRecords.length){
+  const avg=monthsWithRecords.reduce((sum,x)=>sum+x.exp,0)/monthsWithRecords.length;
+  insightParts.push({title:"近 6 個月平均支出",body:`最近 ${monthsWithRecords.length} 個有交易紀錄的月份，平均每月支出 ${money(avg)}。`,kind:"normal"});
+ }
+ document.getElementById("financialInsights").innerHTML=insightParts.map(item=>`<div class="insight-item"><b class="${item.kind==="positive"?"insight-positive":item.kind==="warning"?"insight-warning":""}">${item.title}</b>${item.body}</div>`).join("")||'<div class="empty">目前沒有足夠資料產生洞察。</div>';
+
 }
 function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.page===p));document.querySelector(".add-fab").style.display=p==="settings"?"none":"block";if(p==="records")renderRecords();if(p==="statistics")renderStats();if(p==="budgets")renderBudgets()}
 
@@ -418,11 +460,11 @@ async function restoreBackup(){
  const button=document.getElementById("restoreButton");
  button.disabled=true;button.textContent="正在建立還原前備份…";
  try{
-  const emergencyData={app:"Pocket Ledger",version:"1.5.5-pre-restore",exportedAt:new Date().toISOString(),
+  const emergencyData={app:"Pocket Ledger",version:"1.6-pre-restore",exportedAt:new Date().toISOString(),
    accounts,transactions:tx,budgets};
   const protectedEmergency=await createProtectedBackup(emergencyData);
   download(new Blob([JSON.stringify(protectedEmergency,null,2)],{type:"application/json"}),"pocket-ledger-pre-restore-backup.json");
-  saveBackupHistory({action:"pre-restore",version:"1.5.5",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
+  saveBackupHistory({action:"pre-restore",version:"1.6",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
   await new Promise(resolve=>setTimeout(resolve,500));
 
   const accountJSON=JSON.stringify(next.accounts),txJSON=JSON.stringify(next.transactions),budgetJSON=JSON.stringify(next.budgets);
@@ -496,10 +538,10 @@ async function exportJSON(){
  const button=document.querySelector('button[onclick="exportJSON()"]');
  if(button){button.disabled=true;button.textContent="正在建立安全備份…"}
  try{
-  const data={app:"Pocket Ledger",version:"1.5.5",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets};
+  const data={app:"Pocket Ledger",version:"1.6",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets};
   const protectedData=await createProtectedBackup(data);
   download(new Blob([JSON.stringify(protectedData,null,2)],{type:"application/json"}),"pocket-ledger-backup.json");
-  saveBackupHistory({action:"export",version:"1.5.5",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
+  saveBackupHistory({action:"export",version:"1.6",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
  }catch(err){alert("無法建立完整性備份："+(err.message||"未知錯誤"))}
  finally{if(button){button.disabled=false;button.textContent="匯出完整 JSON 備份"}}
 }
