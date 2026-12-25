@@ -139,7 +139,7 @@
 <div class="field"><label>卡片類型（選填）</label><input id="cardType" maxlength="30" placeholder="例如：Visa / Mastercard"></div>
 <div class="field"><label>卡號末四位（選填）</label><input id="lastFourDigits" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234"></div>
 <div class="field"><label>年費（選填，RM）</label><input id="annualFee" type="number" min="0" step="0.01" placeholder="0.00"></div>
-<div class="field"><label>期初欠款（RM，可輸入負數代表信用餘額）</label><input id="creditCardOpeningBalance" type="number" step="0.01" placeholder="0.00" value="0"></div>
+<div class="field"><label>期初餘額類型</label><select id="creditCardOpeningBalanceType"><option value="owed">Outstanding Balance（欠銀行）</option><option value="credit">Credit Balance（銀行欠你）</option></select></div><div class="field"><label>期初金額（RM）</label><input id="creditCardOpeningBalance" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="0"></div>
 <p class="note">期初欠款不會計入建立月份支出。只儲存卡號末四位，請勿輸入完整卡號、CVV 或網銀密碼。</p></div><button class="save" type="submit">儲存帳戶</button></form></div></div>
 <script>
 const CATS={expense:["餐飲","交通","購物","生活用品","房租／房貸","水電網絡","保險","娛樂","醫療","其他"],income:["薪資","兼職收入","投資收入","退款","其他"]};
@@ -389,7 +389,8 @@ function openAccountForm(a=null){
  document.getElementById("accountName").value=a?.name||"";
  document.getElementById("accountType").value=a?.type||"cash";
  document.getElementById("assetOpeningBalance").value=a?.type==="creditCard"?0:(a?.openingBalance??0);
- document.getElementById("creditCardOpeningBalance").value=a?.type==="creditCard"?(a?.openingBalance??0):0;
+ document.getElementById("creditCardOpeningBalanceType").value=a?.type==="creditCard"&&Number(a?.openingBalance??0)<0?"credit":"owed";
+ document.getElementById("creditCardOpeningBalance").value=a?.type==="creditCard"?Math.abs(Number(a?.openingBalance??0)):0;
  document.getElementById("cardBankName").value=a?.bankName||"";
  document.getElementById("cardName").value=a?.cardName||"";
  document.getElementById("creditLimit").value=a?.creditLimit??"";
@@ -406,8 +407,9 @@ document.getElementById("accountType").addEventListener("change",toggleAccountFi
 document.getElementById("accountForm").addEventListener("submit",e=>{
  e.preventDefault();
  const name=document.getElementById("accountName").value.trim(),type=document.getElementById("accountType").value;
- const openingBalance=Number((type==="creditCard"?document.getElementById("creditCardOpeningBalance"):document.getElementById("assetOpeningBalance")).value||0);
- if(!name||!Number.isFinite(openingBalance))return;
+ const enteredOpeningBalance=Number((type==="creditCard"?document.getElementById("creditCardOpeningBalance"):document.getElementById("assetOpeningBalance")).value||0);
+ const openingBalance=type==="creditCard"?(document.getElementById("creditCardOpeningBalanceType").value==="credit"?-Math.abs(enteredOpeningBalance):Math.abs(enteredOpeningBalance)):enteredOpeningBalance;
+ if(!name||!Number.isFinite(openingBalance)||!Number.isFinite(enteredOpeningBalance)||enteredOpeningBalance<0){alert("請輸入有效的非負數金額。");return;}
  let record={id:editingId||"acc-"+Date.now(),name,type,openingBalance};
  if(type==="creditCard"){
   const bankName=document.getElementById("cardBankName").value.trim(),cardName=document.getElementById("cardName").value.trim();
