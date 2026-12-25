@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Pocket Ledger V1.6</title>
+<title>Pocket Ledger V1.7 Phase 1</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#7c879b;--line:#edf0f5;--blue:#4169e1;--green:#169b72;--red:#e05b67;--shadow:0 8px 28px rgba(28,42,75,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding-bottom:88px}.app{max-width:520px;margin:auto;min-height:100vh}.top{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:800}.brand span{color:var(--blue)}.month-pill{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 12px;color:#536078;font-size:12px}main{padding:8px 16px 24px}.page{display:none}.page.active{display:block}.greeting{font-size:13px;color:var(--muted);margin:2px 4px 12px}.balance{background:linear-gradient(135deg,#3558cf,#6485f0);color:white;border-radius:23px;padding:20px;box-shadow:0 12px 26px #4169e133}.balance-label{font-size:12px;opacity:.82}.balance-amount{font-size:32px;font-weight:800;margin:5px 0 18px}.balance-foot{display:flex;gap:22px}.balance-foot small{display:block;opacity:.75;font-size:11px;margin-bottom:4px}.balance-foot strong{font-size:14px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 12px}.section-head h3{font-size:15px;margin:0}.subtle{font-size:12px;color:var(--muted)}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{background:#fff;border-radius:16px;padding:14px 10px;box-shadow:var(--shadow);text-align:center}.quick .ico{font-size:20px}.quick b{display:block;font-size:12px;margin-top:6px}.quick small{font-size:10px;color:var(--muted)}.card{background:#fff;border-radius:18px;padding:15px;box-shadow:var(--shadow)}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon,.account-icon{width:40px;height:40px;border-radius:13px;background:#f1f4fa;display:grid;place-items:center;font-size:19px;flex-shrink:0}.tx-info{flex:1;min-width:0}.tx-info b{font-size:13px;display:block}.tx-info small{font-size:11px;color:var(--muted)}.tx-amount{font-size:13px;font-weight:750}.income{color:var(--green)}.expense{color:var(--red)}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fffffff5;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{border:0;background:none;color:#99a2b2;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}.tab .ico{font-size:18px}.tab.active{color:var(--blue);font-weight:750}.page-title{font-size:21px;font-weight:800;margin:8px 3px 15px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.filters input,.filters select,.field input,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 10px;font:inherit;font-size:12px;color:var(--ink);outline:none}.filters .wide{grid-column:1/-1}.filter-label{font-size:11px;color:var(--muted);margin:0 0 5px 3px}.summary-line{display:flex;justify-content:space-between;padding:12px 2px;font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);font-size:13px;padding:25px 8px}.add-fab{position:fixed;right:max(22px,calc((100vw - 480px)/2));bottom:92px;width:54px;height:54px;border:0;border-radius:18px;background:var(--blue);color:#fff;font-size:28px;box-shadow:0 8px 20px #4169e155;z-index:4}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:15px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:7px}.bar-row{margin:15px 0}.bar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.bar-bg{height:8px;background:#eff2f7;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--blue);border-radius:8px}.overlay{position:fixed;inset:0;background:#10182866;display:none;align-items:flex-end;justify-content:center;z-index:10}.overlay.show{display:flex}.sheet{background:#fff;width:min(520px,100%);border-radius:24px 24px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet h3{margin:0;font-size:17px}.close{border:0;background:#f1f3f8;border-radius:50%;width:32px;height:32px;font-size:18px}.type-switch{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f4f8;padding:4px;border-radius:12px;margin-bottom:14px}.type-switch button{border:0;padding:10px 4px;border-radius:9px;background:none;font-weight:700;color:var(--muted);font-size:12px}.type-switch button.selected{background:#fff;color:var(--blue);box-shadow:0 2px 8px #0000000c}.field{margin:11px 0}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px 3px}.field input,.field select{font-size:14px;padding:13px}.save,.primary{width:100%;border:0;border-radius:13px;padding:14px;background:var(--blue);color:#fff;font-weight:800;font-size:14px;margin-top:8px}.secondary{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--blue);font-weight:700;font-size:12px}.account-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.account-row:last-child{border:0}.account-meta{flex:1;min-width:0}.account-meta b{display:block;font-size:13px}.account-meta small{font-size:11px;color:var(--muted)}.account-balance{font-weight:800;font-size:13px;text-align:right}.account-total{background:linear-gradient(135deg,#3558cf,#6485f0);color:#fff;border-radius:18px;padding:17px;margin-bottom:12px}.account-total small{opacity:.8}.account-total strong{display:block;font-size:26px;margin-top:5px}.note{font-size:11px;color:var(--muted);line-height:1.6}.budget-row{padding:12px 0;border-bottom:1px solid var(--line)}.budget-row:last-child{border:0}.budget-row-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:7px}.budget-row input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-size:13px;margin-top:7px}.bar.warning{background:#e6a23c}.bar.over{background:var(--red)}.danger{color:var(--red);border:1px solid #f4d8dc;background:#fff;border-radius:12px;padding:11px 14px;font-size:12px}
@@ -104,7 +104,7 @@
 <p class="note">使用達 80% 時顯示注意提示；超過 100% 時顯示超支。預算不會限制新增交易。</p>
 </section>
 
-<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.6</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div>
+<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.7 Phase 1</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div>
 <div id="backupReminder" class="backup-status warn"><b>備份狀態</b><span class="note">正在檢查備份紀錄…</span></div>
 <div class="card" style="padding:12px;margin:10px 0;box-shadow:none;border:1px solid var(--line)">
  <div class="section-head" style="margin:0 0 8px"><h3>目前資料摘要</h3><span class="subtle">即時資料</span></div>
@@ -129,7 +129,7 @@
 <button class="add-fab" onclick="openTxForm()" aria-label="新增交易">＋</button></div>
 <div class="overlay" id="txOverlay" onclick="if(event.target===this)closeTxForm()"><div class="sheet"><div class="sheet-head"><h3 id="txFormTitle">新增交易</h3><button class="close" onclick="closeTxForm()">×</button></div><div class="type-switch"><button id="expenseBtn" class="selected" onclick="setTxType('expense')">支出</button><button id="incomeBtn" onclick="setTxType('income')">收入</button><button id="transferBtn" onclick="setTxType('transfer')">轉帳</button></div><form id="txForm"><div class="field"><label>金額（RM）</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><div class="field" id="categoryField"><label>分類</label><select id="category"></select></div><div class="field" id="fromField"><label id="fromLabel">帳戶</label><select id="fromAccount"></select></div><div class="field" id="toField" style="display:none"><label>轉入帳戶</label><select id="toAccount"></select></div><div class="field"><label>日期</label><input id="date" type="date" required></div><div class="field"><label>備註</label><input id="note" type="text" placeholder="例如：午餐、薪水、銀行轉帳"></div><button class="save" id="txSaveButton" type="submit">儲存交易</button></form></div></div>
 <div class="overlay" id="accountOverlay" onclick="if(event.target===this)closeAccountForm()"><div class="sheet"><div class="sheet-head"><h3 id="accountFormTitle">新增帳戶</h3><button class="close" onclick="closeAccountForm()">×</button></div><form id="accountForm"><div class="field"><label>帳戶名稱</label><input id="accountName" maxlength="32" placeholder="例如：Maybank、現金" required></div><div class="field"><label>帳戶類型</label><select id="accountType"><option value="cash">現金</option><option value="bank">銀行</option><option value="ewallet">電子錢包</option><option value="other">其他</option><option value="creditCard">信用卡</option></select></div>
-<div id="assetAccountFields"><div class="field"><label>期初餘額（RM）</label><input id="openingBalance" type="number" step="0.01" placeholder="0.00" required></div><p class="note">期初餘額是開始使用 Pocket Ledger 時，該帳戶已有的金額。</p></div>
+<div id="assetAccountFields"><div class="field"><label>期初餘額（RM）</label><input id="assetOpeningBalance" type="number" step="0.01" placeholder="0.00" required></div><p class="note">期初餘額是開始使用 Pocket Ledger 時，該帳戶已有的金額。</p></div>
 <div id="creditCardFields" style="display:none">
 <div class="field"><label>銀行名稱</label><input id="cardBankName" maxlength="40" placeholder="例如：Maybank"></div>
 <div class="field"><label>信用卡名稱</label><input id="cardName" maxlength="40" placeholder="例如：Visa Platinum"></div>
@@ -139,7 +139,7 @@
 <div class="field"><label>卡片類型（選填）</label><input id="cardType" maxlength="30" placeholder="例如：Visa / Mastercard"></div>
 <div class="field"><label>卡號末四位（選填）</label><input id="lastFourDigits" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234"></div>
 <div class="field"><label>年費（選填，RM）</label><input id="annualFee" type="number" min="0" step="0.01" placeholder="0.00"></div>
-<div class="field"><label>期初欠款（RM，可輸入負數代表信用餘額）</label><input id="openingBalance" type="number" step="0.01" placeholder="0.00" value="0"></div>
+<div class="field"><label>期初欠款（RM，可輸入負數代表信用餘額）</label><input id="creditCardOpeningBalance" type="number" step="0.01" placeholder="0.00" value="0"></div>
 <p class="note">期初欠款不會計入建立月份支出。只儲存卡號末四位，請勿輸入完整卡號、CVV 或網銀密碼。</p></div><button class="save" type="submit">儲存帳戶</button></form></div></div>
 <script>
 const CATS={expense:["餐飲","交通","購物","生活用品","房租／房貸","水電網絡","保險","娛樂","醫療","其他"],income:["薪資","兼職收入","投資收入","退款","其他"]};
@@ -174,7 +174,7 @@ function renderAccounts(){
  document.getElementById("accountsTotal").textContent=money(total);
  document.getElementById("dashboardAccounts").innerHTML=accounts.map(a=>{
   const card=a.type==="creditCard";
-  return `<div class="account-row"><div class="account-icon">${ICON[a.type]||"💼"}</div><div class="account-meta"><b>${esc(a.name)}</b><small>${accountTypeLabel(a.type)}${card?" · 信用額度 "+money(a.creditLimit||0):""}</small></div><div class="account-balance">${money(card?Math.abs(bal(a)):bal(a))}${card?'<small style="display:block;color:var(--muted);font-weight:500">欠款</small>':""}</div></div>`;
+  return `<div class="account-row"><div class="account-icon">${ICON[a.type]||"💼"}</div><div class="account-meta"><b>${esc(a.name)}</b><small>${accountTypeLabel(a.type)}${card?" · 信用額度 "+money(a.creditLimit||0):""}</small></div><div class="account-balance">${money(card?Math.abs(bal(a)):bal(a))}${card?`<small style="display:block;color:var(--muted);font-weight:500">${bal(a)<0?"信用餘額":"欠款"}</small>`:""}</div></div>`;
  }).join("");
  document.getElementById("accountList").innerHTML=accounts.map(a=>{
   const card=a.type==="creditCard",balance=bal(a);
@@ -379,7 +379,8 @@ function toggleAccountFields(){
  const card=document.getElementById("accountType").value==="creditCard";
  document.getElementById("assetAccountFields").style.display=card?"none":"block";
  document.getElementById("creditCardFields").style.display=card?"block":"none";
- document.getElementById("openingBalance").required=!card;
+ document.getElementById("assetOpeningBalance").required=!card;
+ document.getElementById("creditCardOpeningBalance").required=card;
  ["cardBankName","cardName","creditLimit","statementDay","paymentDueDay"].forEach(id=>document.getElementById(id).required=card);
 }
 function openAccountForm(a=null){
@@ -387,7 +388,8 @@ function openAccountForm(a=null){
  document.getElementById("accountFormTitle").textContent=a?"編輯帳戶":"新增帳戶";
  document.getElementById("accountName").value=a?.name||"";
  document.getElementById("accountType").value=a?.type||"cash";
- document.getElementById("openingBalance").value=a?.openingBalance??0;
+ document.getElementById("assetOpeningBalance").value=a?.type==="creditCard"?0:(a?.openingBalance??0);
+ document.getElementById("creditCardOpeningBalance").value=a?.type==="creditCard"?(a?.openingBalance??0):0;
  document.getElementById("cardBankName").value=a?.bankName||"";
  document.getElementById("cardName").value=a?.cardName||"";
  document.getElementById("creditLimit").value=a?.creditLimit??"";
@@ -404,14 +406,14 @@ document.getElementById("accountType").addEventListener("change",toggleAccountFi
 document.getElementById("accountForm").addEventListener("submit",e=>{
  e.preventDefault();
  const name=document.getElementById("accountName").value.trim(),type=document.getElementById("accountType").value;
- const openingBalance=Number(document.getElementById("openingBalance").value||0);
+ const openingBalance=Number((type==="creditCard"?document.getElementById("creditCardOpeningBalance"):document.getElementById("assetOpeningBalance")).value||0);
  if(!name||!Number.isFinite(openingBalance))return;
  let record={id:editingId||"acc-"+Date.now(),name,type,openingBalance};
  if(type==="creditCard"){
   const bankName=document.getElementById("cardBankName").value.trim(),cardName=document.getElementById("cardName").value.trim();
   const creditLimit=Number(document.getElementById("creditLimit").value),statementDay=Number(document.getElementById("statementDay").value),paymentDueDay=Number(document.getElementById("paymentDueDay").value);
   const lastFourDigits=document.getElementById("lastFourDigits").value.trim(),annualFee=Number(document.getElementById("annualFee").value||0);
-  if(!bankName||!cardName||!(creditLimit>0)||!Number.isInteger(statementDay)||statementDay<1||statementDay>31||!Number.isInteger(paymentDueDay)||paymentDueDay<1||paymentDueDay>31||!Number.isFinite(annualFee)||annualFee<0||(lastFourDigits&&!/^\\d{4}$/.test(lastFourDigits))){alert("請檢查信用卡資料。結單日及到期日必須為 1 至 31，卡號只可填寫四位數字。");return}
+  if(!bankName||!cardName||!(creditLimit>0)||!Number.isInteger(statementDay)||statementDay<1||statementDay>31||!Number.isInteger(paymentDueDay)||paymentDueDay<1||paymentDueDay>31||!Number.isFinite(annualFee)||annualFee<0||(lastFourDigits&&!/^\d{4}$/.test(lastFourDigits))){alert("請檢查信用卡資料。結單日及到期日必須為 1 至 31，卡號只可填寫四位數字。");return}
   Object.assign(record,{bankName,cardName,creditLimit,statementDay,paymentDueDay,cardType:document.getElementById("cardType").value.trim(),lastFourDigits,annualFee});
  }
  if(editingId){
@@ -454,7 +456,7 @@ function validateBackup(data){
    if(!(Number(a.creditLimit)>0))errors.push(`第 ${i+1} 張信用卡額度無效。`);
    if(!Number.isInteger(Number(a.statementDay))||Number(a.statementDay)<1||Number(a.statementDay)>31)errors.push(`第 ${i+1} 張信用卡結單日無效。`);
    if(!Number.isInteger(Number(a.paymentDueDay))||Number(a.paymentDueDay)<1||Number(a.paymentDueDay)>31)errors.push(`第 ${i+1} 張信用卡到期日無效。`);
-   if(a.lastFourDigits!==undefined&&a.lastFourDigits!==""&&!/^\\d{4}$/.test(String(a.lastFourDigits)))errors.push(`第 ${i+1} 張信用卡末四位格式無效。`);
+   if(a.lastFourDigits!==undefined&&a.lastFourDigits!==""&&!/^\d{4}$/.test(String(a.lastFourDigits)))errors.push(`第 ${i+1} 張信用卡末四位格式無效。`);
   }
   if(!Number.isFinite(Number(a.openingBalance)))errors.push(`第 ${i+1} 個帳戶期初餘額無效。`);
  });
