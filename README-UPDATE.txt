@@ -1,13 +1,17 @@
-Pocket Ledger V1.7 Phase 3.0
+Pocket Ledger V1.7 Phase 3.0.1 – Core Transaction Integration Fix
 
-本版新增信用卡 Refund, Fees & Adjustments：
-- 信用卡消費退款：必須連結原始信用卡消費；支援部分退款；累計退款不可超過原始消費。退款在實際退款月份沖減原消費分類，不計收入。
-- 信用卡費用：年費、逾期費、利息及其他銀行費用；增加信用卡欠款並計入支出。
-- Credit Balance 退回 Bank：只允許退回現有 Credit Balance；以 Card -> Bank 轉帳入帳，不計收入或支出。
-- 餘額調整：Additional Charge、Balance Correction、Bank Reversal、Other；必須記錄原因。Additional Charge 計入支出，其餘純餘額調整不計收入/支出。
-- 結單快照新增本期退款、費用及調整金額；既有已生成結單仍保留原快照。
-- 結單詳情顯示已分配還款日期。
-- JSON Backup / Restore 包含 creditCardAdjustments、creditCardBalanceRefunds；舊版備份可向後相容。
+Deploy all files in this folder to the GitHub Pages repository root, replacing matching files.
 
-部署：將 index.html、manifest.json、service-worker.js、icons/ 上傳至 GitHub Pages repository 根目錄並覆蓋同名檔案。
-重要：不要清除 Local Storage。部署前建議先匯出 JSON 備份，並妥善保存。
+Important: Do NOT clear browser Local Storage. Existing V1.7 account, transaction, statement, payment, adjustment, balance-refund and budget data are retained in place. Export a fresh JSON backup before deployment.
+
+Changes in 3.0.1:
+- Credit Card accounts are selectable for Expense transactions.
+- Credit Card accounts remain excluded from Income and ordinary Transfer selectors.
+- Ordinary Transfer remains asset-account to asset-account only; dedicated payment/refund flows handle card transfers.
+- Added Pending / Posted status for credit-card purchases. Pending purchases do not affect posted liability, expense, budget or statements, but reduce available credit. Editing the same transaction to Posted updates the existing record.
+- Monthly reports and budgets now recognize refunds in the actual refund month and offset the original expense category, without treating refunds as income.
+- Transaction filter includes all account types.
+- Backup validation checks credit-card transaction roles and refund source relationships.
+- Service worker cache version updated.
+
+Existing records without a status field are treated as Posted. No Local Storage migration or destructive reset is performed.
