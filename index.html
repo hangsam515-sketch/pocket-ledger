@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Pocket Ledger V1.7 Phase 2.1.1</title>
+<title>Pocket Ledger V1.7 Phase 2.2.0</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#7c879b;--line:#edf0f5;--blue:#4169e1;--green:#169b72;--red:#e05b67;--shadow:0 8px 28px rgba(28,42,75,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding-bottom:88px}.app{max-width:520px;margin:auto;min-height:100vh}.top{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:800}.brand span{color:var(--blue)}.month-pill{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 12px;color:#536078;font-size:12px}main{padding:8px 16px 24px}.page{display:none}.page.active{display:block}.greeting{font-size:13px;color:var(--muted);margin:2px 4px 12px}.balance{background:linear-gradient(135deg,#3558cf,#6485f0);color:white;border-radius:23px;padding:20px;box-shadow:0 12px 26px #4169e133}.balance-label{font-size:12px;opacity:.82}.balance-amount{font-size:32px;font-weight:800;margin:5px 0 18px}.balance-foot{display:flex;gap:22px}.balance-foot small{display:block;opacity:.75;font-size:11px;margin-bottom:4px}.balance-foot strong{font-size:14px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 12px}.section-head h3{font-size:15px;margin:0}.subtle{font-size:12px;color:var(--muted)}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{background:#fff;border-radius:16px;padding:14px 10px;box-shadow:var(--shadow);text-align:center}.quick .ico{font-size:20px}.quick b{display:block;font-size:12px;margin-top:6px}.quick small{font-size:10px;color:var(--muted)}.card{background:#fff;border-radius:18px;padding:15px;box-shadow:var(--shadow)}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon,.account-icon{width:40px;height:40px;border-radius:13px;background:#f1f4fa;display:grid;place-items:center;font-size:19px;flex-shrink:0}.tx-info{flex:1;min-width:0}.tx-info b{font-size:13px;display:block}.tx-info small{font-size:11px;color:var(--muted)}.tx-amount{font-size:13px;font-weight:750}.income{color:var(--green)}.expense{color:var(--red)}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fffffff5;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{border:0;background:none;color:#99a2b2;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}.tab .ico{font-size:18px}.tab.active{color:var(--blue);font-weight:750}.page-title{font-size:21px;font-weight:800;margin:8px 3px 15px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.filters input,.filters select,.field input,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 10px;font:inherit;font-size:12px;color:var(--ink);outline:none}.filters .wide{grid-column:1/-1}.filter-label{font-size:11px;color:var(--muted);margin:0 0 5px 3px}.summary-line{display:flex;justify-content:space-between;padding:12px 2px;font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);font-size:13px;padding:25px 8px}.add-fab{position:fixed;right:max(22px,calc((100vw - 480px)/2));bottom:92px;width:54px;height:54px;border:0;border-radius:18px;background:var(--blue);color:#fff;font-size:28px;box-shadow:0 8px 20px #4169e155;z-index:4}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:15px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:7px}.bar-row{margin:15px 0}.bar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.bar-bg{height:8px;background:#eff2f7;border-radius:8px;overflow:hidden}.bar{height:100%;background:var(--blue);border-radius:8px}.overlay{position:fixed;inset:0;background:#10182866;display:none;align-items:flex-end;justify-content:center;z-index:10}.overlay.show{display:flex}.sheet{background:#fff;width:min(520px,100%);border-radius:24px 24px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet h3{margin:0;font-size:17px}.close{border:0;background:#f1f3f8;border-radius:50%;width:32px;height:32px;font-size:18px}.type-switch{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f4f8;padding:4px;border-radius:12px;margin-bottom:14px}.type-switch button{border:0;padding:10px 4px;border-radius:9px;background:none;font-weight:700;color:var(--muted);font-size:12px}.type-switch button.selected{background:#fff;color:var(--blue);box-shadow:0 2px 8px #0000000c}.field{margin:11px 0}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px 3px}.field input,.field select{font-size:14px;padding:13px}.save,.primary{width:100%;border:0;border-radius:13px;padding:14px;background:var(--blue);color:#fff;font-weight:800;font-size:14px;margin-top:8px}.secondary{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--blue);font-weight:700;font-size:12px}.account-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.account-row:last-child{border:0}.account-meta{flex:1;min-width:0}.account-meta b{display:block;font-size:13px}.account-meta small{font-size:11px;color:var(--muted)}.account-balance{font-weight:800;font-size:13px;text-align:right}.account-total{background:linear-gradient(135deg,#3558cf,#6485f0);color:#fff;border-radius:18px;padding:17px;margin-bottom:12px}.account-total small{opacity:.8}.account-total strong{display:block;font-size:26px;margin-top:5px}.note{font-size:11px;color:var(--muted);line-height:1.6}.budget-row{padding:12px 0;border-bottom:1px solid var(--line)}.budget-row:last-child{border:0}.budget-row-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:7px}.budget-row input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-size:13px;margin-top:7px}.bar.warning{background:#e6a23c}.bar.over{background:var(--red)}.danger{color:var(--red);border:1px solid #f4d8dc;background:#fff;border-radius:12px;padding:11px 14px;font-size:12px}
@@ -80,7 +80,9 @@
 <button type="button" class="secondary" id="clearRecordFilters" style="grid-column:1/-1">清除篩選</button></div></div><div class="card"><div class="summary-line"><span id="recordCount">0 筆交易</span><b id="filteredTotal">RM 0.00</b></div><div id="recordList"></div></div></section>
 <section class="page" id="statements">
 <div class="page-title">信用卡結單</div>
-<p class="note">只為已結束的結單週期建立快照。結單建立後會保留當時金額及交易明細，不會因後續操作而改寫。此階段尚未啟用還款分配。</p>
+<p class="note">結單建立後會保留歷史快照。還款透過 Bank → Credit Card 轉帳入帳，付款分配紀錄只更新結單付款狀態，不會重複扣減帳戶餘額。</p>
+<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 10px">信用卡還款</h3><form id="cardPaymentForm"><div class="field"><label for="paymentCard">信用卡</label><select id="paymentCard" required></select></div><div class="field"><label for="paymentBank">扣款銀行帳戶</label><select id="paymentBank" required></select></div><div class="field"><label for="paymentAmount">還款金額（RM）</label><input id="paymentAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div><div class="field"><label for="paymentDate">還款日期</label><input id="paymentDate" type="date" required></div><div class="field"><label for="paymentNote">備註（選填）</label><input id="paymentNote" maxlength="100" placeholder="例如：信用卡月結還款"></div><p class="note" id="paymentAllocationPreview">選擇信用卡後，系統會預覽還款分配。</p><button class="primary" type="submit">確認信用卡還款</button></form></div>
+<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px">還款紀錄</h3><div id="cardPaymentHistory"><div class="empty">尚無信用卡還款。</div></div></div>
 <div id="statementCards"></div>
 <div class="section-head"><h3>結單歷史</h3><span class="subtle" id="statementCount">0 份結單</span></div>
 <div class="card" id="statementHistory"><div class="empty">尚未建立結單。</div></div>
@@ -121,7 +123,7 @@
 <p class="note">使用達 80% 時顯示注意提示；超過 100% 時顯示超支。預算不會限制新增交易。</p>
 </section>
 
-<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.7 Phase 2.1.1</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div>
+<section class="page" id="settings"><div class="page-title">設定</div><div class="card"><b>Pocket Ledger V1.7 Phase 2.2.0</b><p class="note">個人記帳工具。交易及帳戶資料儲存在目前裝置的瀏覽器 Local Storage，不會自動同步到其他裝置。</p><div class="section-head"><h3>資料管理</h3></div>
 <div id="backupReminder" class="backup-status warn"><b>備份狀態</b><span class="note">正在檢查備份紀錄…</span></div>
 <div class="card" style="padding:12px;margin:10px 0;box-shadow:none;border:1px solid var(--line)">
  <div class="section-head" style="margin:0 0 8px"><h3>目前資料摘要</h3><span class="subtle">即時資料</span></div>
@@ -169,6 +171,9 @@ let tx=JSON.parse(localStorage.getItem("pocketLedgerTx")||"null")||[];
 if(!accounts){accounts=[{id:"cash-main",name:"現金",type:"cash",openingBalance:0},{id:"bank-main",name:"銀行帳戶",type:"bank",openingBalance:0},{id:"ewallet-main",name:"電子錢包",type:"ewallet",openingBalance:0}];}
 tx=tx.map(t=>({...t,accountId:t.accountId||accounts[0].id}));
 const STATEMENTS_KEY="pocketLedgerCreditCardStatements";
+const CARD_PAYMENTS_KEY="pocketLedgerCreditCardPayments";
+let cardPayments=JSON.parse(localStorage.getItem(CARD_PAYMENTS_KEY)||"[]");if(!Array.isArray(cardPayments))cardPayments=[];
+function saveCardPayments(){localStorage.setItem(CARD_PAYMENTS_KEY,JSON.stringify(cardPayments))}
 let statements=JSON.parse(localStorage.getItem(STATEMENTS_KEY)||"[]");
 if(!Array.isArray(statements))statements=[];
 function saveStatements(){localStorage.setItem(STATEMENTS_KEY,JSON.stringify(statements))}
@@ -323,12 +328,20 @@ function generateStatement(cardId){
  if(!confirm(`${card.cardName||card.name} 結單預覽\n週期：${st.periodStart} 至 ${st.periodEnd}\n上期結餘：${money(st.previousBalance)}\n本期消費：${money(st.purchases)}\n本期還款：${money(st.payments)}\n結單餘額：${money(st.closingBalance)}\n\n確定建立不可自動改寫的結單快照？`))return;
  statements.push(st);saveStatements();renderStatements();alert("結單已建立並保存快照。後續交易不會改寫這份結單。");
 }
+function statementPaidAmount(st){return cardPayments.reduce((sum,p)=>sum+(p.allocations||[]).filter(a=>String(a.statementId)===String(st.id)).reduce((n,a)=>n+Number(a.amount||0),0),0)}
+function statementOutstanding(st){return Math.max(0,Number(st.closingBalance||0)-statementPaidAmount(st))}
+function paymentStatusFor(st){const closing=Number(st.closingBalance||0);if(closing<-.005)return "credit";if(closing<=.005)return "paid";const outstanding=statementOutstanding(st);if(outstanding<=.005)return "paid";if(st.paymentDueDate&&st.paymentDueDate<today())return "overdue";if(statementPaidAmount(st)>.005)return "partiallyPaid";return "unpaid"}
+function refreshPaymentOptions(){const cards=accounts.filter(a=>a.type==="creditCard"),banks=accounts.filter(a=>a.type==="bank");const card=document.getElementById("paymentCard"),bank=document.getElementById("paymentBank");if(!card||!bank)return;const oldCard=card.value,oldBank=bank.value;card.innerHTML=cards.map(a=>`<option value="${esc(a.id)}">${esc(a.cardName||a.name)} · ${money(bal(a))}</option>`).join("")||'<option value="">尚無信用卡</option>';bank.innerHTML=banks.map(a=>`<option value="${esc(a.id)}">${esc(a.name)} · 可用 ${money(bal(a))}</option>`).join("")||'<option value="">尚無銀行帳戶</option>';if(cards.some(a=>String(a.id)===oldCard))card.value=oldCard;if(banks.some(a=>String(a.id)===oldBank))bank.value=oldBank;document.getElementById("paymentDate").value=document.getElementById("paymentDate").value||today();updatePaymentPreview()}
+function paymentAllocationPlan(cardId,amount){let left=Number(amount)||0;const open=statements.filter(st=>String(st.accountId)===String(cardId)&&Number(st.closingBalance)>0.005&&statementOutstanding(st)>0.005).sort((a,b)=>a.periodEnd.localeCompare(b.periodEnd));const allocations=[];for(const st of open){if(left<=.005)break;const applied=Math.min(left,statementOutstanding(st));if(applied>.005){allocations.push({statementId:st.id,amount:Math.round(applied*100)/100});left=Math.round((left-applied)*100)/100}}return {allocations,unallocated:Math.max(0,left)}}
+function updatePaymentPreview(){const cardId=document.getElementById("paymentCard")?.value,amount=Number(document.getElementById("paymentAmount")?.value||0),box=document.getElementById("paymentAllocationPreview");if(!box)return;const card=accounts.find(a=>String(a.id)===String(cardId));if(!card){box.textContent="請先建立信用卡及銀行帳戶。";return}const plan=paymentAllocationPlan(cardId,amount);const details=plan.allocations.map(x=>{const st=statements.find(y=>y.id===x.statementId);return `${st?.periodEnd||"結單"}：${money(x.amount)}`});box.innerHTML=`目前卡片餘額：<b>${money(bal(card))}</b><br>預計分配：${details.length?details.map(esc).join("；"):"沒有未付款結單"}<br>未分配金額：<b>${money(plan.unallocated)}</b>（將形成 Credit Balance 或保留為卡片餘額）`}
+function renderCardPaymentHistory(){const box=document.getElementById("cardPaymentHistory");if(!box)return;const rows=[...cardPayments].sort((a,b)=>String(b.date).localeCompare(String(a.date)));box.innerHTML=rows.length?rows.map(p=>{const card=accounts.find(a=>String(a.id)===String(p.cardAccountId)),bank=accounts.find(a=>String(a.id)===String(p.bankAccountId));const alloc=(p.allocations||[]).map(a=>{const st=statements.find(x=>x.id===a.statementId);return `${st?.periodEnd||"已保存結單"} ${money(a.amount)}`}).join("、")||"未分配至結單";return `<div class="statement-detail-line"><span><b>${esc(card?.cardName||card?.name||"信用卡")}</b><br><span class="subtle">${esc(p.date)} · ${esc(bank?.name||"銀行帳戶")}<br>${esc(alloc)}</span></span><b>${money(p.amount)}</b></div>`}).join(""):'<div class="empty">尚無信用卡還款。</div>'}
+function submitCardPayment(event){event.preventDefault();const cardId=document.getElementById("paymentCard").value,bankId=document.getElementById("paymentBank").value,amount=Math.round(Number(document.getElementById("paymentAmount").value)*100)/100,date=document.getElementById("paymentDate").value,note=document.getElementById("paymentNote").value.trim();const card=accounts.find(a=>String(a.id)===String(cardId)&&a.type==="creditCard"),bank=accounts.find(a=>String(a.id)===String(bankId)&&a.type==="bank");if(!card||!bank){alert("請選擇有效的信用卡及銀行帳戶。");return}if(!(amount>0)||!Number.isFinite(amount)||!date){alert("請輸入有效還款金額及日期。");return}if(bal(card)<=.005){alert("這張信用卡目前沒有正數欠款（可能已付清或有 Credit Balance），暫時不能建立還款。若要退回 Credit Balance，需使用專用退款流程。");return}if(bal(bank)+.0001<amount){alert(`銀行帳戶餘額不足。可用餘額：${money(bal(bank))}`);return}const plan=paymentAllocationPlan(cardId,amount);const preview=plan.allocations.map(x=>{const st=statements.find(y=>y.id===x.statementId);return `${st?.periodEnd||"結單"}：${money(x.amount)}`}).join("\n")||"沒有未付款結單";if(!confirm(`確認還款？\n信用卡：${card.cardName||card.name}\n扣款帳戶：${bank.name}\n金額：${money(amount)}\n\n結單分配：\n${preview}\n未分配：${money(plan.unallocated)}\n\n銀行餘額及信用卡負債只會透過一筆轉帳更新。`))return;const txId="ccpay-tx-"+Date.now(),paymentId="ccpay-"+Date.now();tx.push({id:txId,type:"transfer",amount,category:"",accountId:bank.id,toAccountId:card.id,date,note:note||"信用卡還款",creditCardPaymentId:paymentId});cardPayments.push({id:paymentId,transactionId:txId,cardAccountId:card.id,bankAccountId:bank.id,amount,date,note,allocations:plan.allocations,unallocated:plan.unallocated,createdAt:new Date().toISOString()});save();saveCardPayments();document.getElementById("cardPaymentForm").reset();document.getElementById("paymentDate").value=today();render();refreshPaymentOptions();renderCardPaymentHistory();alert("信用卡還款已記錄。銀行扣款及信用卡負債已透過同一筆轉帳更新，付款分配不會重複影響餘額。")}
 function statementStatusInfo(st){
  const balance=Number(st.closingBalance||0);
  if(balance < -0.005)return {label:"Credit Balance",className:"statement-status-credit"};
  if(Math.abs(balance)<=0.005)return {label:"已付清",className:"income"};
- const labels={unpaid:"未付款",partiallyPaid:"部分付款",paid:"已付清",overdue:"逾期"};
- return {label:labels[st.status]||"未付款",className:st.status==="overdue"?"expense":""};
+ const effective=paymentStatusFor(st);const labels={unpaid:"未付款",partiallyPaid:"部分付款",paid:"已付清",overdue:"逾期"};
+ return {label:labels[effective]||"未付款",className:effective==="overdue"?"expense":effective==="paid"?"income":""};
 }
 function openStatementDetail(statementId){
  const st=statements.find(x=>x.id===statementId);if(!st)return;
@@ -336,11 +349,12 @@ function openStatementDetail(statementId){
  const snapshot=Array.isArray(st.transactionSnapshot)?st.transactionSnapshot:[];
  const typeLabels={expense:"消費／支出",income:"收入",transfer:"轉帳"};
  const rows=snapshot.length?snapshot.map(t=>`<div class="statement-detail-line"><span>${esc(t.date||"-")}<br><span class="subtle">${esc(typeLabels[t.type]||t.type||"交易")}${t.category?" · "+esc(t.category):""}${t.note?" · "+esc(t.note):""}</span></span><b>${money(t.amount)}</b></div>`).join(""):'<div class="empty">這份結單沒有快照交易。</div>';
- document.getElementById("statementDetailContent").innerHTML=`<b>${esc(card?.cardName||card?.name||"已不存在的信用卡")}</b><p class="note">${esc(card?.bankName||"")} · 結單週期 ${esc(st.periodStart)} 至 ${esc(st.periodEnd)}</p><div class="statement-detail-grid"><div class="statement-detail-cell"><small>結單餘額</small><b>${money(st.closingBalance)}</b></div><div class="statement-detail-cell"><small>結單狀態</small><b class="${status.className}">${status.label}</b></div><div class="statement-detail-cell"><small>結單日期</small><b>${esc(st.periodEnd)}</b></div><div class="statement-detail-cell"><small>付款到期日</small><b>${esc(st.paymentDueDate||"-")}</b></div></div><div class="statement-detail-line"><span>上期結餘</span><b>${money(st.previousBalance)}</b></div><div class="statement-detail-line"><span>本期消費</span><b>${money(st.purchases)}</b></div><div class="statement-detail-line"><span>退款</span><b>${money(st.refunds)}</b></div><div class="statement-detail-line"><span>費用</span><b>${money(st.fees)}</b></div><div class="statement-detail-line"><span>本期還款</span><b>${money(st.payments)}</b></div><div class="statement-detail-line"><span>調整</span><b>${money(st.adjustments)}</b></div><div class="section-head"><h3>交易快照</h3><span class="subtle">${snapshot.length} 筆</span></div>${rows}<p class="note">建立時間：${esc(st.generatedAt?new Date(st.generatedAt).toLocaleString("zh-Hant-MY"):"未提供")}</p>`;
+ document.getElementById("statementDetailContent").innerHTML=`<b>${esc(card?.cardName||card?.name||"已不存在的信用卡")}</b><p class="note">${esc(card?.bankName||"")} · 結單週期 ${esc(st.periodStart)} 至 ${esc(st.periodEnd)}</p><div class="statement-detail-grid"><div class="statement-detail-cell"><small>結單餘額</small><b>${money(st.closingBalance)}</b></div><div class="statement-detail-cell"><small>結單狀態</small><b class="${status.className}">${status.label}</b></div><div class="statement-detail-cell"><small>結單日期</small><b>${esc(st.periodEnd)}</b></div><div class="statement-detail-cell"><small>付款到期日</small><b>${esc(st.paymentDueDate||"-")}</b></div></div><div class="statement-detail-line"><span>上期結餘</span><b>${money(st.previousBalance)}</b></div><div class="statement-detail-line"><span>本期消費</span><b>${money(st.purchases)}</b></div><div class="statement-detail-line"><span>退款</span><b>${money(st.refunds)}</b></div><div class="statement-detail-line"><span>費用</span><b>${money(st.fees)}</b></div><div class="statement-detail-line"><span>本期還款（結單週期內）</span><b>${money(st.payments)}</b></div><div class="statement-detail-line"><span>結單後已分配還款</span><b>${money(statementPaidAmount(st))}</b></div><div class="statement-detail-line"><span>尚欠結單金額</span><b>${money(statementOutstanding(st))}</b></div><div class="statement-detail-line"><span>調整</span><b>${money(st.adjustments)}</b></div><div class="section-head"><h3>交易快照</h3><span class="subtle">${snapshot.length} 筆</span></div>${rows}<p class="note">建立時間：${esc(st.generatedAt?new Date(st.generatedAt).toLocaleString("zh-Hant-MY"):"未提供")}</p>`;
  document.getElementById("statementDetailOverlay").classList.add("show");
 }
 function closeStatementDetail(){document.getElementById("statementDetailOverlay").classList.remove("show")}
 function renderStatements(){
+ refreshPaymentOptions();renderCardPaymentHistory();
  const cards=accounts.filter(a=>a.type==="creditCard");const box=document.getElementById("statementCards"),history=document.getElementById("statementHistory");if(!box||!history)return;
  box.innerHTML=cards.length?cards.map(card=>{const cycle=latestClosedCycle(card),existing=statementFor(card.id,cycle.periodEnd);return `<div class="card" style="margin-bottom:10px"><b>${esc(card.cardName||card.name)}</b><p class="note">${esc(card.bankName||"")} · 結單日每月 ${card.statementDay} 日 · 到期日每月 ${card.paymentDueDay} 日</p><div class="summary-line"><span>可建立週期</span><b>${cycle.periodStart} 至 ${cycle.periodEnd}</b></div>${existing?'<p class="note" style="color:var(--green)">本週期結單已建立</p>':`<button class="primary" type="button" onclick="generateStatement('${esc(card.id)}')">生成本期結單</button>`}</div>`}).join(''):'<div class="card empty">尚未建立信用卡帳戶。</div>';
  const sorted=[...statements].sort((a,b)=>b.periodEnd.localeCompare(a.periodEnd)||String(a.accountId).localeCompare(String(b.accountId)));
@@ -415,11 +429,11 @@ function openEditTxForm(t){
  document.getElementById("txOverlay").classList.add("show");
  document.getElementById("amount").focus();
 }
-function editTransaction(id){const t=tx.find(x=>String(x.id)===String(id));if(t)openEditTxForm(t)}
+function editTransaction(id){const t=tx.find(x=>String(x.id)===String(id));if(!t)return;if(t.creditCardPaymentId||cardPayments.some(p=>String(p.transactionId)===String(t.id))){alert("信用卡還款交易由付款紀錄管理，不能在一般交易明細中直接編輯。若需更正，請使用後續的付款更正流程。");return}openEditTxForm(t)}
 function deleteTransaction(id){
  const index=tx.findIndex(x=>String(x.id)===String(id));
  if(index<0)return;
- const t=tx[index],typeLabel={income:"收入",expense:"支出",transfer:"轉帳"}[t.type]||"交易";
+ const t=tx[index];if(t.creditCardPaymentId||cardPayments.some(p=>String(p.transactionId)===String(t.id))){alert("信用卡還款交易不能直接刪除，以免付款分配與帳戶餘額不一致。");return}const typeLabel={income:"收入",expense:"支出",transfer:"轉帳"}[t.type]||"交易";
  const detail=`${t.date} · ${typeLabel} · ${money(t.amount)}`;
  if(!confirm(`確定刪除這筆交易？\n\n${detail}\n\n刪除後會重新計算帳戶餘額、統計及預算，且無法直接復原。`))return;
  tx.splice(index,1);save();render();
@@ -505,6 +519,9 @@ document.getElementById("accountForm").addEventListener("submit",e=>{
 });
 ["filterMonth","filterType","filterAccount","filterSort","filterCategory","filterDateFrom","filterDateTo"].forEach(id=>document.getElementById(id).addEventListener("change",renderRecords));
 document.getElementById("filterSearch").addEventListener("input",renderRecords);
+document.getElementById("cardPaymentForm").addEventListener("submit",submitCardPayment);
+document.getElementById("paymentCard").addEventListener("change",updatePaymentPreview);
+document.getElementById("paymentAmount").addEventListener("input",updatePaymentPreview);
 document.getElementById("clearRecordFilters").addEventListener("click",()=>{
  ["filterMonth","filterDateFrom","filterDateTo"].forEach(id=>document.getElementById(id).value="");
  ["filterType","filterAccount","filterSort","filterCategory"].forEach(id=>document.getElementById(id).value=id==="filterSort"?"new":"all");
@@ -520,6 +537,7 @@ function validateBackup(data){
  if(!Array.isArray(data.accounts))errors.push("缺少有效的 accounts 帳戶陣列。");
  if(!Array.isArray(data.transactions))errors.push("缺少有效的 transactions 交易陣列。");
  if(data.budgets!==undefined&&(!data.budgets||typeof data.budgets!=="object"||Array.isArray(data.budgets)))errors.push("budgets 必須是物件。");
+ if(data.creditCardPayments!==undefined&&!Array.isArray(data.creditCardPayments))errors.push("creditCardPayments 必須是陣列。");
  if(errors.length)return {ok:false,errors};
 
  const accountIds=new Set();
@@ -556,6 +574,18 @@ function validateBackup(data){
    if(String(t.accountId)===String(t.toAccountId))errors.push(`第 ${i+1} 筆轉帳的來源及目的帳戶相同。`);
   }
  });
+ const paymentIds=new Set();
+ const paymentRows=data.creditCardPayments||[];
+ paymentRows.forEach((p,i)=>{
+  if(!p||typeof p!=="object"){errors.push(`第 ${i+1} 筆信用卡還款紀錄格式錯誤。`);return}
+  if(!p.id||paymentIds.has(String(p.id)))errors.push(`信用卡還款 ID 缺失或重複：${p.id||"(空白)"}`);else paymentIds.add(String(p.id));
+  if(!accountIds.has(String(p.cardAccountId))||!data.accounts.some(a=>String(a.id)===String(p.cardAccountId)&&a.type==="creditCard"))errors.push(`信用卡還款 ${p.id||i+1} 引用的信用卡無效。`);
+  if(!accountIds.has(String(p.bankAccountId))||!data.accounts.some(a=>String(a.id)===String(p.bankAccountId)&&a.type==="bank"))errors.push(`信用卡還款 ${p.id||i+1} 引用的銀行帳戶無效。`);
+  if(!(Number(p.amount)>0)||!Number.isFinite(Number(p.amount)))errors.push(`信用卡還款 ${p.id||i+1} 金額無效。`);
+  if(!Array.isArray(p.allocations))errors.push(`信用卡還款 ${p.id||i+1} 的結單分配格式無效。`);
+  else p.allocations.forEach(a=>{if(!a||!Array.isArray(data.creditCardStatements)||!data.creditCardStatements.some(st=>String(st.id)===String(a.statementId)&&String(st.accountId)===String(p.cardAccountId)))errors.push(`信用卡還款 ${p.id||i+1} 引用不存在或不相符的結單。`);if(!(Number(a.amount)>0)||!Number.isFinite(Number(a.amount)))errors.push(`信用卡還款 ${p.id||i+1} 的分配金額無效。`)});
+  if(p.transactionId&&!data.transactions.some(t=>String(t.id)===String(p.transactionId)&&t.type==="transfer"&&String(t.accountId)===String(p.bankAccountId)&&String(t.toAccountId)===String(p.cardAccountId)&&Math.abs(Number(t.amount)-Number(p.amount))<0.005))errors.push(`信用卡還款 ${p.id||i+1} 找不到相符的轉帳交易。`);
+ });
  const budgets=data.budgets||{};
  Object.entries(budgets).forEach(([m,b])=>{
   if(!/^\d{4}-\d{2}$/.test(m))errors.push(`預算月份格式無效：${m}`);
@@ -575,13 +605,13 @@ function showRestorePreview(result,data,integrity={status:"legacy",message:"尚�
   box.innerHTML='<strong class="restore-error">備份檢查未通過</strong>'+result.errors.slice(0,8).map(x=>`<div>• ${esc(x)}</div>`).join("")+(result.errors.length>8?`<div>另有 ${result.errors.length-8} 個問題。</div>`:"")+'<p class="note">目前資料沒有變更。請選擇有效的 Pocket Ledger JSON 備份。</p>';
   return;
  }
- pendingBackup={accounts:data.accounts,transactions:data.transactions,budgets:data.budgets||{},creditCardStatements:Array.isArray(data.creditCardStatements)?data.creditCardStatements:[]};
+ pendingBackup={accounts:data.accounts,transactions:data.transactions,budgets:data.budgets||{},creditCardStatements:Array.isArray(data.creditCardStatements)?data.creditCardStatements:[],creditCardPayments:Array.isArray(data.creditCardPayments)?data.creditCardPayments:[]};
  button.disabled=false;
  const transferCount=data.transactions.filter(t=>t.type==="transfer").length;
  const budgetCount=Object.keys(data.budgets||{}).length;
  box.innerHTML='<strong class="restore-success">備份檔案檢查通過</strong>'+
   backupCountLabel("帳戶",data.accounts.length)+backupCountLabel("交易",data.transactions.length)+
-  backupCountLabel("其中轉帳",transferCount)+backupCountLabel("有預算設定的月份",budgetCount)+
+  backupCountLabel("其中轉帳",transferCount)+backupCountLabel("有預算設定的月份",budgetCount)+backupCountLabel("信用卡還款紀錄",(data.creditCardPayments||[]).length)+
   `<div>備份版本：${esc(String(data.version||"未標示"))}</div>`+`<div class="${integrity.status==="verified"?"restore-success":"restore-error"}">完整性：${esc(integrity.message)}</div>`+
   `<div>備份時間：${esc(String(data.exportedAt||"未標示"))}</div>`+
   '<p class="note">還原將以這份備份完整取代目前資料。按下確認後，系統會先下載目前資料備份。</p>';
@@ -632,27 +662,29 @@ async function restoreBackup(){
   accounts:localStorage.getItem("pocketLedgerAccounts"),
   transactions:localStorage.getItem("pocketLedgerTx"),
   budgets:localStorage.getItem("pocketLedgerBudgets"),
-  creditCardStatements:localStorage.getItem(STATEMENTS_KEY)
+  creditCardStatements:localStorage.getItem(STATEMENTS_KEY),
+  creditCardPayments:localStorage.getItem(CARD_PAYMENTS_KEY)
  };
  const button=document.getElementById("restoreButton");
  button.disabled=true;button.textContent="正在建立還原前備份…";
  try{
   const emergencyData={app:"Pocket Ledger",version:"1.6-pre-restore",exportedAt:new Date().toISOString(),
-   accounts,transactions:tx,budgets,creditCardStatements:statements};
+   accounts,transactions:tx,budgets,creditCardStatements:statements,creditCardPayments:cardPayments};
   const protectedEmergency=await createProtectedBackup(emergencyData);
   download(new Blob([JSON.stringify(protectedEmergency,null,2)],{type:"application/json"}),"pocket-ledger-pre-restore-backup.json");
-  saveBackupHistory({action:"pre-restore",version:"1.7-phase2.1.1",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
+  saveBackupHistory({action:"pre-restore",version:"1.7-phase2.2.0",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
   await new Promise(resolve=>setTimeout(resolve,500));
 
-  const accountJSON=JSON.stringify(next.accounts),txJSON=JSON.stringify(next.transactions),budgetJSON=JSON.stringify(next.budgets);
+  const accountJSON=JSON.stringify(next.accounts),txJSON=JSON.stringify(next.transactions),budgetJSON=JSON.stringify(next.budgets),statementJSON=JSON.stringify(next.creditCardStatements),paymentJSON=JSON.stringify(next.creditCardPayments);
   // Write and read back each value before treating the restore as successful.
   localStorage.setItem("pocketLedgerAccounts",accountJSON);
   localStorage.setItem("pocketLedgerTx",txJSON);
   localStorage.setItem("pocketLedgerBudgets",budgetJSON);
   localStorage.setItem(STATEMENTS_KEY,statementJSON);
+  localStorage.setItem(CARD_PAYMENTS_KEY,paymentJSON);
   if(localStorage.getItem("pocketLedgerAccounts")!==accountJSON||
      localStorage.getItem("pocketLedgerTx")!==txJSON||
-     localStorage.getItem("pocketLedgerBudgets")!==budgetJSON||localStorage.getItem(STATEMENTS_KEY)!==statementJSON)throw new Error("寫入後資料驗證不一致。");
+     localStorage.getItem("pocketLedgerBudgets")!==budgetJSON||localStorage.getItem(STATEMENTS_KEY)!==statementJSON||localStorage.getItem(CARD_PAYMENTS_KEY)!==paymentJSON)throw new Error("寫入後資料驗證不一致。");
 
   saveBackupHistory({action:"restore",version:next.version||"舊版",accounts:next.accounts.length,transactions:next.transactions.length,budgets:Object.keys(next.budgets||{}).length,integrity:next.checksum?"verified":"legacy"});
   alert("備份還原成功，資料寫入及回讀驗證均已通過。Pocket Ledger 將重新載入。");
@@ -663,6 +695,7 @@ async function restoreBackup(){
    if(current.transactions===null)localStorage.removeItem("pocketLedgerTx");else localStorage.setItem("pocketLedgerTx",current.transactions);
    if(current.budgets===null)localStorage.removeItem("pocketLedgerBudgets");else localStorage.setItem("pocketLedgerBudgets",current.budgets);
    if(current.creditCardStatements===null)localStorage.removeItem(STATEMENTS_KEY);else localStorage.setItem(STATEMENTS_KEY,current.creditCardStatements);
+   if(current.creditCardPayments===null)localStorage.removeItem(CARD_PAYMENTS_KEY);else localStorage.setItem(CARD_PAYMENTS_KEY,current.creditCardPayments);
   }catch(rollbackError){console.error("Restore rollback failed:",rollbackError)}
   alert("還原未能完成。系統已嘗試恢復原有資料。請保留已下載的還原前備份，並檢查裝置儲存空間。錯誤："+(err.message||"未知錯誤"));
   button.disabled=false;button.textContent="確認還原備份";
@@ -717,10 +750,10 @@ async function exportJSON(){
  const button=document.querySelector('button[onclick="exportJSON()"]');
  if(button){button.disabled=true;button.textContent="正在建立安全備份…"}
  try{
-  const data={app:"Pocket Ledger",version:"1.7-phase2.1.1",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets,creditCardStatements:statements};
+  const data={app:"Pocket Ledger",version:"1.7-phase2.2.0",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets,creditCardStatements:statements,creditCardPayments:cardPayments};
   const protectedData=await createProtectedBackup(data);
   download(new Blob([JSON.stringify(protectedData,null,2)],{type:"application/json"}),"pocket-ledger-backup.json");
-  saveBackupHistory({action:"export",version:"1.7-phase2.1.1",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
+  saveBackupHistory({action:"export",version:"1.7-phase2.2.0",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
  }catch(err){alert("無法建立完整性備份："+(err.message||"未知錯誤"))}
  finally{if(button){button.disabled=false;button.textContent="匯出完整 JSON 備份"}}
 }
