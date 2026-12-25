@@ -58,11 +58,11 @@
 <main>
 <section class="page active" id="dashboard">
 <div class="greeting">你好！掌握每個帳戶的資金流向。</div>
-<div class="balance"><div class="balance-label">所有帳戶總結餘</div><div class="balance-amount" id="netBalance">RM 0.00</div><div class="balance-foot"><div><small>本月收入</small><strong id="incomeTotal">RM 0.00</strong></div><div><small>本月支出</small><strong id="expenseTotal">RM 0.00</strong></div></div></div>
+<div class="balance"><div class="balance-label">淨資產（扣除信用卡欠款）</div><div class="balance-amount" id="netBalance">RM 0.00</div><div class="balance-foot"><div><small>本月收入</small><strong id="incomeTotal">RM 0.00</strong></div><div><small>本月支出</small><strong id="expenseTotal">RM 0.00</strong></div></div></div>
 <div class="section-head"><h3>帳戶概覽</h3><button class="subtle" style="border:0;background:none" onclick="showPage('accounts')">管理帳戶 →</button></div><div class="card" id="dashboardAccounts"></div>
 <div class="section-head"><h3>最近交易</h3><button class="subtle" style="border:0;background:none" onclick="showPage('records')">查看全部 →</button></div><div class="card" id="recentList"></div>
 </section>
-<section class="page" id="accounts"><div class="page-title">我的帳戶</div><div class="account-total"><small>所有帳戶總結餘</small><strong id="accountsTotal">RM 0.00</strong><div class="note" style="color:#ffffffc9">包含現金、銀行及電子錢包的目前餘額</div></div><div class="section-head"><h3>帳戶列表</h3><button class="secondary" onclick="openAccountForm()">＋ 新增帳戶</button></div><div class="card" id="accountList"></div><p class="note">帳戶餘額會根據期初餘額、收入、支出及帳戶轉帳自動計算。轉帳不會被計入收入或支出。</p></section>
+<section class="page" id="accounts"><div class="page-title">我的帳戶</div><div class="account-total"><small>資產總額（不含信用卡負債）</small><strong id="accountsTotal">RM 0.00</strong><div class="note" style="color:#ffffffc9">包含現金、銀行及電子錢包的目前餘額</div></div><div class="section-head"><h3>帳戶列表</h3><button class="secondary" onclick="openAccountForm()">＋ 新增帳戶</button></div><div class="card" id="accountList"></div><p class="note">帳戶餘額會根據期初餘額、收入、支出及帳戶轉帳自動計算。轉帳不會被計入收入或支出。</p></section>
 <section class="page" id="records"><div class="page-title">交易明細</div><div class="card" style="margin-bottom:12px"><div class="filters"><div><div class="filter-label">月份</div><input type="month" id="filterMonth"></div><div><div class="filter-label">交易類型</div><select id="filterType"><option value="all">全部類型</option><option value="expense">支出</option><option value="income">收入</option><option value="transfer">轉帳</option></select></div><div><div class="filter-label">帳戶</div><select id="filterAccount"><option value="all">全部帳戶</option></select></div><div><div class="filter-label">排序</div><select id="filterSort"><option value="new">最新優先</option><option value="old">最舊優先</option><option value="high">金額由高至低</option><option value="low">金額由低至高</option></select></div><div><div class="filter-label">分類</div><select id="filterCategory"><option value="all">全部分類</option></select></div>
 <div><div class="filter-label">開始日期</div><input type="date" id="filterDateFrom"></div>
 <div><div class="filter-label">結束日期</div><input type="date" id="filterDateTo"></div>
@@ -128,10 +128,22 @@
 <nav class="tabs"><button class="tab active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">⌂</span>總覽</button><button class="tab" data-page="accounts" onclick="showPage('accounts')"><span class="ico">▣</span>帳戶</button><button class="tab" data-page="records" onclick="showPage('records')"><span class="ico">☷</span>明細</button><button class="tab" data-page="statistics" onclick="showPage('statistics')"><span class="ico">▥</span>統計</button><button class="tab" data-page="budgets" onclick="showPage('budgets')"><span class="ico">◎</span>預算</button><button class="tab" data-page="settings" onclick="showPage('settings')"><span class="ico">⚙</span>設定</button></nav>
 <button class="add-fab" onclick="openTxForm()" aria-label="新增交易">＋</button></div>
 <div class="overlay" id="txOverlay" onclick="if(event.target===this)closeTxForm()"><div class="sheet"><div class="sheet-head"><h3 id="txFormTitle">新增交易</h3><button class="close" onclick="closeTxForm()">×</button></div><div class="type-switch"><button id="expenseBtn" class="selected" onclick="setTxType('expense')">支出</button><button id="incomeBtn" onclick="setTxType('income')">收入</button><button id="transferBtn" onclick="setTxType('transfer')">轉帳</button></div><form id="txForm"><div class="field"><label>金額（RM）</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><div class="field" id="categoryField"><label>分類</label><select id="category"></select></div><div class="field" id="fromField"><label id="fromLabel">帳戶</label><select id="fromAccount"></select></div><div class="field" id="toField" style="display:none"><label>轉入帳戶</label><select id="toAccount"></select></div><div class="field"><label>日期</label><input id="date" type="date" required></div><div class="field"><label>備註</label><input id="note" type="text" placeholder="例如：午餐、薪水、銀行轉帳"></div><button class="save" id="txSaveButton" type="submit">儲存交易</button></form></div></div>
-<div class="overlay" id="accountOverlay" onclick="if(event.target===this)closeAccountForm()"><div class="sheet"><div class="sheet-head"><h3 id="accountFormTitle">新增帳戶</h3><button class="close" onclick="closeAccountForm()">×</button></div><form id="accountForm"><div class="field"><label>帳戶名稱</label><input id="accountName" maxlength="32" placeholder="例如：Maybank、現金" required></div><div class="field"><label>帳戶類型</label><select id="accountType"><option value="cash">現金</option><option value="bank">銀行</option><option value="ewallet">電子錢包</option><option value="other">其他</option></select></div><div class="field"><label>期初餘額（RM）</label><input id="openingBalance" type="number" step="0.01" placeholder="0.00" required></div><p class="note">期初餘額是開始使用 Pocket Ledger 時，該帳戶已有的金額。建立帳戶後可修改名稱及類型。</p><button class="save" type="submit">儲存帳戶</button></form></div></div>
+<div class="overlay" id="accountOverlay" onclick="if(event.target===this)closeAccountForm()"><div class="sheet"><div class="sheet-head"><h3 id="accountFormTitle">新增帳戶</h3><button class="close" onclick="closeAccountForm()">×</button></div><form id="accountForm"><div class="field"><label>帳戶名稱</label><input id="accountName" maxlength="32" placeholder="例如：Maybank、現金" required></div><div class="field"><label>帳戶類型</label><select id="accountType"><option value="cash">現金</option><option value="bank">銀行</option><option value="ewallet">電子錢包</option><option value="other">其他</option><option value="creditCard">信用卡</option></select></div>
+<div id="assetAccountFields"><div class="field"><label>期初餘額（RM）</label><input id="openingBalance" type="number" step="0.01" placeholder="0.00" required></div><p class="note">期初餘額是開始使用 Pocket Ledger 時，該帳戶已有的金額。</p></div>
+<div id="creditCardFields" style="display:none">
+<div class="field"><label>銀行名稱</label><input id="cardBankName" maxlength="40" placeholder="例如：Maybank"></div>
+<div class="field"><label>信用卡名稱</label><input id="cardName" maxlength="40" placeholder="例如：Visa Platinum"></div>
+<div class="field"><label>信用額度（RM）</label><input id="creditLimit" type="number" min="0.01" step="0.01" placeholder="5000"></div>
+<div class="field"><label>結單日（每月日期）</label><input id="statementDay" type="number" min="1" max="31" placeholder="15"></div>
+<div class="field"><label>付款到期日（每月日期）</label><input id="paymentDueDay" type="number" min="1" max="31" placeholder="5"></div>
+<div class="field"><label>卡片類型（選填）</label><input id="cardType" maxlength="30" placeholder="例如：Visa / Mastercard"></div>
+<div class="field"><label>卡號末四位（選填）</label><input id="lastFourDigits" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234"></div>
+<div class="field"><label>年費（選填，RM）</label><input id="annualFee" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>期初欠款（RM，可輸入負數代表信用餘額）</label><input id="openingBalance" type="number" step="0.01" placeholder="0.00" value="0"></div>
+<p class="note">期初欠款不會計入建立月份支出。只儲存卡號末四位，請勿輸入完整卡號、CVV 或網銀密碼。</p></div><button class="save" type="submit">儲存帳戶</button></form></div></div>
 <script>
 const CATS={expense:["餐飲","交通","購物","生活用品","房租／房貸","水電網絡","保險","娛樂","醫療","其他"],income:["薪資","兼職收入","投資收入","退款","其他"]};
-const ICON={cash:"💵",bank:"🏦",ewallet:"📱",other:"💼",餐飲:"🍜",交通:"🚗",購物:"🛍️",生活用品:"🧺",薪資:"💼",水電網絡:"💡",保險:"🛡️",娛樂:"🎮",醫療:"💊",其他:"📌"};
+const ICON={cash:"💵",bank:"🏦",ewallet:"📱",other:"💼",creditCard:"💳",餐飲:"🍜",交通:"🚗",購物:"🛍️",生活用品:"🧺",薪資:"💼",水電網絡:"💡",保險:"🛡️",娛樂:"🎮",醫療:"💊",其他:"📌"};
 const money=n=>"RM "+Number(n||0).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2}),today=()=>new Date().toISOString().slice(0,10),month=d=>d.slice(0,7),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let budgets=JSON.parse(localStorage.getItem("pocketLedgerBudgets")||"{}");
 let accounts=JSON.parse(localStorage.getItem("pocketLedgerAccounts")||"null");
@@ -139,13 +151,42 @@ let tx=JSON.parse(localStorage.getItem("pocketLedgerTx")||"null")||[];
 if(!accounts){accounts=[{id:"cash-main",name:"現金",type:"cash",openingBalance:0},{id:"bank-main",name:"銀行帳戶",type:"bank",openingBalance:0},{id:"ewallet-main",name:"電子錢包",type:"ewallet",openingBalance:0}];}
 tx=tx.map(t=>({...t,accountId:t.accountId||accounts[0].id}));
 function save(){localStorage.setItem("pocketLedgerAccounts",JSON.stringify(accounts));localStorage.setItem("pocketLedgerTx",JSON.stringify(tx))}
-function bal(a){return a.openingBalance+tx.reduce((s,t)=>s+(t.type==="income"&&t.accountId===a.id?t.amount:0)-(t.type==="expense"&&t.accountId===a.id?t.amount:0)+(t.type==="transfer"&&t.toAccountId===a.id?t.amount:0)-(t.type==="transfer"&&t.accountId===a.id?t.amount:0),0)}
+function bal(a){
+ if(a.type==="creditCard")return Number(a.openingBalance||0)+tx.reduce((s,t)=>{
+  if(t.status==="pending")return s;
+  if(t.type==="expense"&&t.accountId===a.id)return s+Number(t.amount||0);
+  if(t.type==="transfer"&&t.toAccountId===a.id)return s-Number(t.amount||0);
+  if(t.type==="transfer"&&t.accountId===a.id)return s+Number(t.amount||0);
+  return s;
+ },0);
+ return Number(a.openingBalance||0)+tx.reduce((s,t)=>s+(t.type==="income"&&t.accountId===a.id?t.amount:0)-(t.type==="expense"&&t.accountId===a.id?t.amount:0)+(t.type==="transfer"&&t.toAccountId===a.id?t.amount:0)-(t.type==="transfer"&&t.accountId===a.id?t.amount:0),0);
+}
+function totalAssets(){return accounts.filter(a=>a.type!=="creditCard").reduce((s,a)=>s+bal(a),0)}
+function totalCardLiabilities(){return accounts.filter(a=>a.type==="creditCard").reduce((s,a)=>s+bal(a),0)}
+function netAssets(){return totalAssets()-totalCardLiabilities()}
+function accountTypeLabel(type){return ({cash:"現金",bank:"銀行",ewallet:"電子錢包",other:"其他",creditCard:"信用卡"})[type]||"其他"}
+function availableCredit(a){return Math.min(Number(a.creditLimit||0),Math.max(0,Number(a.creditLimit||0)-Math.max(0,bal(a))-Number(a.pendingAmount||0)))}
 function totals(list){return {inc:list.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0),exp:list.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0)}}
 function accountName(id){return accounts.find(a=>a.id===id)?.name||"已刪除帳戶"}
 function txHTML(t,showActions=false){let label=t.type==="transfer"?`${esc(accountName(t.accountId))} → ${esc(accountName(t.toAccountId))}`:esc(accountName(t.accountId));let title=t.type==="transfer"?"帳戶轉帳":esc(t.category)+(t.note?" · "+esc(t.note):"");let sign=t.type==="income"?"+":t.type==="expense"?"−":"↔";let cls=t.type==="income"?"income":t.type==="expense"?"expense":"";let actions=showActions?`<div class="tx-actions"><button class="tx-action" data-tx-action="edit" data-tx-id="${esc(t.id)}">編輯</button><button class="tx-action delete" data-tx-action="delete" data-tx-id="${esc(t.id)}">刪除</button></div>`:"";return `<div class="transaction"><div class="tx-icon">${t.type==="transfer"?"🔁":(ICON[t.category]||"📌")}</div><div class="tx-info"><b>${title}</b><small>${esc(t.date)} · ${label}</small>${actions}</div><div class="tx-amount ${cls}">${sign} ${money(t.amount)}</div></div>`}
-function renderAccounts(){let total=accounts.reduce((s,a)=>s+bal(a),0);document.getElementById("accountsTotal").textContent=money(total);document.getElementById("dashboardAccounts").innerHTML=accounts.map(a=>`<div class="account-row"><div class="account-icon">${ICON[a.type]||"💼"}</div><div class="account-meta"><b>${esc(a.name)}</b><small>${({cash:"現金",bank:"銀行",ewallet:"電子錢包",other:"其他"})[a.type]}</small></div><div class="account-balance">${money(bal(a))}</div></div>`).join("");document.getElementById("accountList").innerHTML=accounts.map(a=>`<div class="account-row"><div class="account-icon">${ICON[a.type]||"💼"}</div><div class="account-meta"><b>${esc(a.name)}</b><small>${({cash:"現金",bank:"銀行",ewallet:"電子錢包",other:"其他"})[a.type]} · 期初 ${money(a.openingBalance)}</small></div><div><div class="account-balance">${money(bal(a))}</div><button class="subtle" style="border:0;background:none" onclick="editAccount('${a.id}')">編輯</button></div></div>`).join("")||'<div class="empty">尚未建立帳戶</div>';document.getElementById("netBalance").textContent=money(total)}
+function renderAccounts(){
+ const total=totalAssets(),liabilities=totalCardLiabilities();
+ document.getElementById("accountsTotal").textContent=money(total);
+ document.getElementById("dashboardAccounts").innerHTML=accounts.map(a=>{
+  const card=a.type==="creditCard";
+  return `<div class="account-row"><div class="account-icon">${ICON[a.type]||"💼"}</div><div class="account-meta"><b>${esc(a.name)}</b><small>${accountTypeLabel(a.type)}${card?" · 信用額度 "+money(a.creditLimit||0):""}</small></div><div class="account-balance">${money(card?Math.abs(bal(a)):bal(a))}${card?'<small style="display:block;color:var(--muted);font-weight:500">欠款</small>':""}</div></div>`;
+ }).join("");
+ document.getElementById("accountList").innerHTML=accounts.map(a=>{
+  const card=a.type==="creditCard",balance=bal(a);
+  const detail=card?`額度 ${money(a.creditLimit||0)} · 可用 ${money(availableCredit(a))} · 期初 ${money(a.openingBalance||0)}`:`期初 ${money(a.openingBalance||0)}`;
+  return `<div class="account-row"><div class="account-icon">${ICON[a.type]||"💼"}</div><div class="account-meta"><b>${esc(a.name)}</b><small>${accountTypeLabel(a.type)} · ${detail}</small></div><div><div class="account-balance">${money(card?Math.abs(balance):balance)}</div>${card?`<small style="display:block;text-align:right;color:var(--muted)">${balance<0?"信用餘額":"欠款"}</small>`:""}<button class="subtle" style="border:0;background:none" onclick="editAccount('${a.id}')">編輯</button></div></div>`;
+ }).join("")||'<div class="empty">尚未建立帳戶</div>';
+ document.getElementById("netBalance").textContent=money(netAssets());
+ const netLabel=document.querySelector("#accounts .account-total small");
+ if(netLabel)netLabel.textContent=`總資產 ${money(total)} · 信用卡負債 ${money(liabilities)}`;
+}
 function render(){let m=month(today()),list=tx.filter(t=>month(t.date)===m),v=totals(list);document.getElementById("topMonth").textContent=new Date().getFullYear()+"年"+(new Date().getMonth()+1)+"月";document.getElementById("incomeTotal").textContent=money(v.inc);document.getElementById("expenseTotal").textContent=money(v.exp);renderAccounts();renderCategoryFilter();document.getElementById("recentList").innerHTML=[...tx].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,5).map(t=>txHTML(t,true)).join("")||'<div class="empty">尚未有交易，按 ＋ 新增第一筆。</div>';refreshAccountOptions();renderRecords();renderStats();renderBudgets()}
-function refreshAccountOptions(){let opts=accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");["fromAccount","toAccount","filterAccount"].forEach(id=>{let el=document.getElementById(id),old=el.value;el.innerHTML=(id==="filterAccount"?'<option value="all">全部帳戶</option>':"")+opts;if(old)el.value=old});}
+function refreshAccountOptions(){let opts=accounts.filter(a=>a.type!=="creditCard").map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");["fromAccount","toAccount","filterAccount"].forEach(id=>{let el=document.getElementById(id),old=el.value;el.innerHTML=(id==="filterAccount"?'<option value="all">全部帳戶</option>':"")+opts;if(old)el.value=old});}
 function renderCategoryFilter(){
  const el=document.getElementById("filterCategory");if(!el)return;
  const current=el.value;
@@ -333,8 +374,53 @@ document.getElementById("txForm").addEventListener("submit",e=>{
  }else tx.push(updated);
  save();e.target.reset();closeTxForm();render();
 });
-let editingId=null;function openAccountForm(a=null){editingId=a?.id||null;document.getElementById("accountFormTitle").textContent=a?"編輯帳戶":"新增帳戶";document.getElementById("accountName").value=a?.name||"";document.getElementById("accountType").value=a?.type||"cash";document.getElementById("openingBalance").value=a?.openingBalance??0;document.getElementById("accountOverlay").classList.add("show")}function closeAccountForm(){document.getElementById("accountOverlay").classList.remove("show")}function editAccount(id){let a=accounts.find(x=>x.id===id);if(a)openAccountForm(a)}
-document.getElementById("accountForm").addEventListener("submit",e=>{e.preventDefault();let name=document.getElementById("accountName").value.trim(),type=document.getElementById("accountType").value,openingBalance=Number(document.getElementById("openingBalance").value);if(!name||!Number.isFinite(openingBalance))return;if(editingId){let a=accounts.find(x=>x.id===editingId);a.name=name;a.type=type;a.openingBalance=openingBalance}else accounts.push({id:"acc-"+Date.now(),name,type,openingBalance});save();closeAccountForm();render()});
+let editingId=null;
+function toggleAccountFields(){
+ const card=document.getElementById("accountType").value==="creditCard";
+ document.getElementById("assetAccountFields").style.display=card?"none":"block";
+ document.getElementById("creditCardFields").style.display=card?"block":"none";
+ document.getElementById("openingBalance").required=!card;
+ ["cardBankName","cardName","creditLimit","statementDay","paymentDueDay"].forEach(id=>document.getElementById(id).required=card);
+}
+function openAccountForm(a=null){
+ editingId=a?.id||null;
+ document.getElementById("accountFormTitle").textContent=a?"編輯帳戶":"新增帳戶";
+ document.getElementById("accountName").value=a?.name||"";
+ document.getElementById("accountType").value=a?.type||"cash";
+ document.getElementById("openingBalance").value=a?.openingBalance??0;
+ document.getElementById("cardBankName").value=a?.bankName||"";
+ document.getElementById("cardName").value=a?.cardName||"";
+ document.getElementById("creditLimit").value=a?.creditLimit??"";
+ document.getElementById("statementDay").value=a?.statementDay??"";
+ document.getElementById("paymentDueDay").value=a?.paymentDueDay??"";
+ document.getElementById("cardType").value=a?.cardType||"";
+ document.getElementById("lastFourDigits").value=a?.lastFourDigits||"";
+ document.getElementById("annualFee").value=a?.annualFee??"";
+ toggleAccountFields();document.getElementById("accountOverlay").classList.add("show");
+}
+function closeAccountForm(){document.getElementById("accountOverlay").classList.remove("show")}
+function editAccount(id){let a=accounts.find(x=>x.id===id);if(a)openAccountForm(a)}
+document.getElementById("accountType").addEventListener("change",toggleAccountFields);
+document.getElementById("accountForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("accountName").value.trim(),type=document.getElementById("accountType").value;
+ const openingBalance=Number(document.getElementById("openingBalance").value||0);
+ if(!name||!Number.isFinite(openingBalance))return;
+ let record={id:editingId||"acc-"+Date.now(),name,type,openingBalance};
+ if(type==="creditCard"){
+  const bankName=document.getElementById("cardBankName").value.trim(),cardName=document.getElementById("cardName").value.trim();
+  const creditLimit=Number(document.getElementById("creditLimit").value),statementDay=Number(document.getElementById("statementDay").value),paymentDueDay=Number(document.getElementById("paymentDueDay").value);
+  const lastFourDigits=document.getElementById("lastFourDigits").value.trim(),annualFee=Number(document.getElementById("annualFee").value||0);
+  if(!bankName||!cardName||!(creditLimit>0)||!Number.isInteger(statementDay)||statementDay<1||statementDay>31||!Number.isInteger(paymentDueDay)||paymentDueDay<1||paymentDueDay>31||!Number.isFinite(annualFee)||annualFee<0||(lastFourDigits&&!/^\\d{4}$/.test(lastFourDigits))){alert("請檢查信用卡資料。結單日及到期日必須為 1 至 31，卡號只可填寫四位數字。");return}
+  Object.assign(record,{bankName,cardName,creditLimit,statementDay,paymentDueDay,cardType:document.getElementById("cardType").value.trim(),lastFourDigits,annualFee});
+ }
+ if(editingId){
+  const old=accounts.find(x=>x.id===editingId);
+  if(old?.type!==type&&tx.some(t=>t.accountId===editingId||t.toAccountId===editingId)){alert("此信用卡已有交易關聯，不能轉換為其他帳戶類型。");return}
+  Object.assign(old,record);
+ }else accounts.push(record);
+ save();closeAccountForm();render();
+});
 ["filterMonth","filterType","filterAccount","filterSort","filterCategory","filterDateFrom","filterDateTo"].forEach(id=>document.getElementById(id).addEventListener("change",renderRecords));
 document.getElementById("filterSearch").addEventListener("input",renderRecords);
 document.getElementById("clearRecordFilters").addEventListener("click",()=>{
@@ -361,7 +447,15 @@ function validateBackup(data){
   else if(accountIds.has(String(a.id)))errors.push(`帳戶 ID 重複：${a.id}`);
   else accountIds.add(String(a.id));
   if(typeof a.name!=="string"||!a.name.trim())errors.push(`第 ${i+1} 個帳戶名稱無效。`);
-  if(!["cash","bank","ewallet","other"].includes(a.type))errors.push(`第 ${i+1} 個帳戶類型無效。`);
+  if(!["cash","bank","ewallet","other","creditCard"].includes(a.type))errors.push(`第 ${i+1} 個帳戶類型無效。`);
+  if(a.type==="creditCard"){
+   if(typeof a.bankName!=="string"||!a.bankName.trim())errors.push(`第 ${i+1} 張信用卡缺少銀行名稱。`);
+   if(typeof a.cardName!=="string"||!a.cardName.trim())errors.push(`第 ${i+1} 張信用卡缺少卡片名稱。`);
+   if(!(Number(a.creditLimit)>0))errors.push(`第 ${i+1} 張信用卡額度無效。`);
+   if(!Number.isInteger(Number(a.statementDay))||Number(a.statementDay)<1||Number(a.statementDay)>31)errors.push(`第 ${i+1} 張信用卡結單日無效。`);
+   if(!Number.isInteger(Number(a.paymentDueDay))||Number(a.paymentDueDay)<1||Number(a.paymentDueDay)>31)errors.push(`第 ${i+1} 張信用卡到期日無效。`);
+   if(a.lastFourDigits!==undefined&&a.lastFourDigits!==""&&!/^\\d{4}$/.test(String(a.lastFourDigits)))errors.push(`第 ${i+1} 張信用卡末四位格式無效。`);
+  }
   if(!Number.isFinite(Number(a.openingBalance)))errors.push(`第 ${i+1} 個帳戶期初餘額無效。`);
  });
 
@@ -464,7 +558,7 @@ async function restoreBackup(){
    accounts,transactions:tx,budgets};
   const protectedEmergency=await createProtectedBackup(emergencyData);
   download(new Blob([JSON.stringify(protectedEmergency,null,2)],{type:"application/json"}),"pocket-ledger-pre-restore-backup.json");
-  saveBackupHistory({action:"pre-restore",version:"1.6",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
+  saveBackupHistory({action:"pre-restore",version:"1.7-phase1",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
   await new Promise(resolve=>setTimeout(resolve,500));
 
   const accountJSON=JSON.stringify(next.accounts),txJSON=JSON.stringify(next.transactions),budgetJSON=JSON.stringify(next.budgets);
@@ -538,10 +632,10 @@ async function exportJSON(){
  const button=document.querySelector('button[onclick="exportJSON()"]');
  if(button){button.disabled=true;button.textContent="正在建立安全備份…"}
  try{
-  const data={app:"Pocket Ledger",version:"1.6",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets};
+  const data={app:"Pocket Ledger",version:"1.7-phase1",exportedAt:new Date().toISOString(),accounts,transactions:tx,budgets};
   const protectedData=await createProtectedBackup(data);
   download(new Blob([JSON.stringify(protectedData,null,2)],{type:"application/json"}),"pocket-ledger-backup.json");
-  saveBackupHistory({action:"export",version:"1.6",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
+  saveBackupHistory({action:"export",version:"1.7-phase1",accounts:accounts.length,transactions:tx.length,budgets:Object.keys(budgets||{}).length,integrity:"verified"});
  }catch(err){alert("無法建立完整性備份："+(err.message||"未知錯誤"))}
  finally{if(button){button.disabled=false;button.textContent="匯出完整 JSON 備份"}}
 }
