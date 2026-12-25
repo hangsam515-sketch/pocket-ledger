@@ -1,4 +1,4 @@
-const CACHE = "pocket-ledger-v1-7-phase1-1-opening-balance-hotfix";
+const CACHE = "pocket-ledger-v1-7-phase2-1-statements";
 const FILES = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
