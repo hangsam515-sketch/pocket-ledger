@@ -1,6 +1,6 @@
-# Pocket Ledger V1.7 Phase 4.0 – Recurring Transactions
+# Pocket Ledger V1.7 Phase 4.1 – Dashboard Privacy and Credit Card Overview
 
-**Build status:** Implementation candidate; awaiting owner device acceptance.  
+**Build status:** Reviewed candidate; awaiting owner device acceptance.  
 **Baseline:** V1.7 Phase 3.0.1 (owner acceptance passed 14/14).  
 **Data policy:** No cloud sync, no account reset, no destructive migration. Existing Local Storage keys and records are preserved.
 
@@ -62,6 +62,14 @@ Statuses: `awaiting`, `posted`, `skipped`, `cancelled`. Auto Post creates a post
 
 **Limitation:** No real browser/mobile acceptance is claimed here. The owner must deploy the candidate and complete the guided acceptance steps. A syntax check is not a substitute for UI testing.
 
+## 6a. Review update
+
+- Moved the due-processing action to the top of the Recurring page and labeled it **Generate / Process Due** with Chinese guidance. The original control was present lower beside the rules heading, which made it easy to miss.
+- Entering the Recurring page still checks due items automatically. After creating a rule while already on that page, use the visible action to check it immediately.
+- Confirmed the general Expense account selector includes credit cards, while Income and ordinary Transfer exclude them; the account filter includes all accounts.
+- Confirmed inline JavaScript syntax with `node --check` after the UI change.
+- No GitHub deployment or live data changes were made.
+
 ## 7. Owner acceptance sequence
 
 1. Deploy the update without clearing Local Storage; export a fresh JSON backup first.
@@ -74,3 +82,13 @@ Statuses: `awaiting`, `posted`, `skipped`, `cancelled`. Auto Post creates a post
 8. Edit a rule; verify historical occurrence snapshots do not change.
 9. Edit, skip and cancel separate awaiting occurrences; verify each state and no unintended transaction.
 10. Export JSON; verify both recurring arrays exist. Validate restore preview and restore to a test copy only if the owner explicitly chooses; do not risk current live data during acceptance.
+
+## 6b. V1.6 follow-up features implemented
+
+- Main Dashboard now shows asset account balances with a privacy toggle, a combined credit-card summary, and the next unpaid statement reminders. Recent transaction amounts are masked with the Dashboard toggle.
+- Added an independent Credit Cards page with Card View and Table View. Per-card details include posted balance, credit limit, posted available credit, estimated available credit after Pending purchases, utilisation, next due date and statement status.
+- Added separate privacy toggles for both dashboards. Amounts start hidden, reset when leaving their page, and reset when the app enters the background. Visibility state is not saved.
+- Credit cards without linked financial history can be deleted after confirmation. Cards with linked transactions or financial records can only be deactivated; inactive cards remain available for repayments and historical views, but are removed from new purchase and recurring-expense selectors.
+- Card `active` state is optional and backward-compatible. Restore validation accepts older backups without the field and validates it when present.
+
+Validation in this workspace covers JavaScript syntax, duplicate HTML IDs, literal DOM ID references, required page/control references, credit-card selector filtering, and ZIP contents. Live browser and phone acceptance remains outstanding.
