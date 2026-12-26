@@ -11,3 +11,4 @@ This is an implementation candidate, not owner-accepted until the guided device 
 See PHASE4-TECHNICAL-AND-TEST-REPORT.md for scope, data model, safeguards and test plan.
 
 Phase 4.1 adds the Dashboard privacy controls, credit-card summary and separate Card/Table overview. It also adds safe credit-card deactivation and deletion rules. No Local Storage clearing or migration is required.
+Privacy scope: Dashboard overview amounts are hidden by default. Recent Transactions and Upcoming Due Statements stay visible. My Accounts has an independent hide/show control for its total and account/card amounts.

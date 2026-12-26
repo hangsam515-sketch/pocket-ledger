@@ -85,10 +85,11 @@ Statuses: `awaiting`, `posted`, `skipped`, `cancelled`. Auto Post creates a post
 
 ## 6b. V1.6 follow-up features implemented
 
-- Main Dashboard now shows asset account balances with a privacy toggle, a combined credit-card summary, and the next unpaid statement reminders. Recent transaction amounts are masked with the Dashboard toggle.
+- Main Dashboard hides net balance, monthly totals, account overview balances and credit-card summary behind its privacy toggle. The Recent Transactions and Upcoming Due Statements amounts remain visible.
 - Added an independent Credit Cards page with Card View and Table View. Per-card details include posted balance, credit limit, posted available credit, estimated available credit after Pending purchases, utilisation, next due date and statement status.
-- Added separate privacy toggles for both dashboards. Amounts start hidden, reset when leaving their page, and reset when the app enters the background. Visibility state is not saved.
+- Added independent privacy toggles for Main Dashboard, My Accounts and Credit Cards. Their sensitive amounts start hidden, reset when leaving the page, and reset when the app enters the background. Visibility state is not saved.
 - Credit cards without linked financial history can be deleted after confirmation. Cards with linked transactions or financial records can only be deactivated; inactive cards remain available for repayments and historical views, but are removed from new purchase and recurring-expense selectors.
 - Card `active` state is optional and backward-compatible. Restore validation accepts older backups without the field and validates it when present.
 
 Validation in this workspace covers JavaScript syntax, duplicate HTML IDs, literal DOM ID references, required page/control references, credit-card selector filtering, and ZIP contents. Live browser and phone acceptance remains outstanding.
+- My Accounts has its own privacy toggle covering total assets, account balances, opening balances, card limits and available credit.
