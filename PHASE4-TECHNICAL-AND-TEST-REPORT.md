@@ -131,3 +131,6 @@ No GitHub deployment was performed.
 - Renamed Records navigation to Battle and its page heading to Battle Log; underlying transaction filtering and actions remain unchanged.
 - Removed the HUD hide control and RM prefixes. EXP, HP and Shield display only their numeric progress values.
 - JavaScript syntax and static route, page-order, element-presence, and stale-reference checks passed. No GitHub deployment was performed. Live mobile/browser acceptance remains outstanding.
+### Phase 4.5 post-review correction
+
+A packaging review found that the first Phase 4.5 candidate omitted shared transaction and account rendering functions, which stopped the app during startup. The functions were restored from the reviewed Phase 4.4 baseline, while retaining the new page structure. The corrected inline script passes `node --check`; static checks confirm the shared render functions exist and every page has a matching route. The replacement archive below contains this corrected build.
