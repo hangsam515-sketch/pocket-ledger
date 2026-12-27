@@ -124,3 +124,10 @@ No GitHub deployment was performed.
 - Moved the HUD, quest teaser, and recent transaction list out of Overview and into Guild. Renamed the list heading to Battle Log; its link opens the existing full Records page.
 - Added independent HUD privacy control and kept the existing Dashboard amount privacy control scoped to Overview. The app clears both privacy states when switching away or returning from the background.
 - JavaScript syntax and static DOM/navigation checks passed. Financial and mission logic was not changed. No GitHub deployment was performed; live phone acceptance remains outstanding.
+## 11. Phase 4.5 — Character, Accounts and Battle
+
+- Removed the Overview page and moved its unique net worth, monthly income/expense, credit summary and due-statement modules into Accounts. They follow the existing Accounts privacy toggle.
+- Renamed Guild to Character, set it as the default page, and removed its recent transaction list. Character retains the HUD and quest teaser.
+- Renamed Records navigation to Battle and its page heading to Battle Log; underlying transaction filtering and actions remain unchanged.
+- Removed the HUD hide control and RM prefixes. EXP, HP and Shield display only their numeric progress values.
+- JavaScript syntax and static route, page-order, element-presence, and stale-reference checks passed. No GitHub deployment was performed. Live mobile/browser acceptance remains outstanding.

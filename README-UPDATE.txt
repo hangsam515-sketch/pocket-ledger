@@ -1,4 +1,4 @@
-Pocket Ledger V1.7 Phase 4.4 — Guild Page and Battle Log
+Pocket Ledger V1.7 Phase 4.5 — Character and Battle Pages
 
 This package adds a pixel-arcade interface and local-first savings quests.
 
@@ -13,3 +13,5 @@ See DEVELOPMENT-DECISIONS.md and PHASE4-TECHNICAL-AND-TEST-REPORT.md for the des
 Phase 4.3 also adds a three-meter character HUD: net assets as EXP/level, remaining budget as Shield, and the virtual marked savings reserve as HP. HP target uses the current monthly savings goal. Budget overruns deduct from the reserve; manual replenishments only reclassify existing net assets and never create a transfer. Level can fall with current net assets; RECORD LV keeps the highest level. WEAKENED appears below the configured 15% or 20% HP threshold.
 
 Phase 4.4 separates the character HUD, quest board and recent transactions from Overview into a new Guild page. Guild is the first page when the app opens. Recent Transactions is labeled Battle Log, with a link to the full transaction list. The HUD has its own privacy toggle.
+
+Phase 4.5 removes Overview. Its net worth, monthly income and expenses, credit-card totals, and upcoming due statements now appear on Accounts and use the Accounts privacy toggle. Guild is renamed Character; its HUD shows numeric values without RM labels and has no separate hide control. Recent transactions were removed from Character. The navigation label is Battle and the full page title is Battle Log.

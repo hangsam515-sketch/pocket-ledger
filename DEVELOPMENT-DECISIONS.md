@@ -101,3 +101,10 @@ All nine existing page IDs remain the navigation destinations. Existing page but
 - The Guild HUD has its own privacy toggle. It masks level, status tags, amounts, and bar fill; leaving the Guild page or hiding the app clears the visible state.
 - Full transaction details remain on the existing Records page, reachable from Battle Log.
 - No transaction, budget, mission, backup, or account calculation was changed.
+## Phase 4.5 — Character, Accounts and Battle
+
+- Removed Overview. Its net worth, monthly income/expenses, credit-card totals and upcoming due statements moved to Accounts. The Accounts privacy toggle masks these figures and due statement amounts.
+- Renamed Guild to Character and made it the default page. Character contains the HUD and quest teaser only; the recent transaction list and its click handler were removed.
+- Renamed the navigation item for Records to Battle and its page title to Battle Log. Existing filters and full transaction actions remain in place.
+- Removed the Character HUD privacy control. EXP, HP and Shield labels show numeric progress only, without RM. Existing level and HP calculation rules remain unchanged.
+- Phase 4.5 checks passed for inline JavaScript syntax, page routes/order, moved account elements, absence of stale Overview references, and unit-free HUD labels.
