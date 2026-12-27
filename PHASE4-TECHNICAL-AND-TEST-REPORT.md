@@ -93,19 +93,15 @@ Statuses: `awaiting`, `posted`, `skipped`, `cancelled`. Auto Post creates a post
 
 Validation in this workspace covers JavaScript syntax, duplicate HTML IDs, literal DOM ID references, required page/control references, credit-card selector filtering, and ZIP contents. Live browser and phone acceptance remains outstanding.
 - My Accounts has its own privacy toggle covering total assets, account balances, opening balances, card limits and available credit.
+## 8. Phase 4.2 — Pixel interface and savings quests
 
-## UI-only visual refresh
+- Added a CSS-only pixel-arcade visual theme with no external assets and a new Missions page linked from More. The Dashboard includes a mission teaser.
+- Monthly goal setup is manual the first time. Later months show a user-confirmed suggestion based on the median net savings of the latest three prior months with recorded income/expense activity, rounded down to RM 10. If the median does not yield a positive suggestion, the user enters a target manually.
+- Monthly progress uses the existing `totals()` function, matching the Statistics page: recorded income minus net expenses/refunds. Transfers and Pending card purchases are excluded. Transaction edits cause the progress to be recalculated.
+- One daily quest is selected randomly once per local date and saved, so reopening the app does not reroll it. Consecutive assigned days do not repeat the same quest. Missed tasks expire without penalty; completion is user-confirmed and never writes a transaction.
+- Mission settings and daily history are stored under `pocketLedgerMissions`. JSON export, import, pre-restore safety backup, read-back verification, rollback, and reset include the new data. Older backups without `missions` remain valid and restore with empty quest data.
+- Bumped the service-worker cache ID to Phase 4.2 so the updated app shell can be fetched.
+- JavaScript syntax check passed. Isolated quest checks passed for monthly median/rounding, manual fallback, transfer/Pending exclusions, target persistence, daily persistence, no consecutive repeats, expiry history, and schema validation.
+- Static checks found no duplicate IDs and retained all ten page routes, including the new Missions page. A live browser/mobile visual acceptance check remains outstanding.
 
-- Refined the color palette, typography, cards, navigation bar, forms, and spacing using CSS only.
-- Verified the HTML outside the style block is byte-for-byte unchanged and JavaScript is identical to the pre-refresh source.
-- Re-ran 
-ode --check on the inline JavaScript; syntax passed.
-
-
-## Credit card form and navigation UI update
-
-- Wrapped credit-card repayment, purchase refund, card fee, Credit Balance refund, and balance adjustment forms in native expandable cards.
-- Kept four frequent destinations in the bottom bar and grouped the remaining five under More. Existing page IDs and navigation handlers are retained.
-- JavaScript is byte-for-byte unchanged; all five form bodies are unchanged. 
-ode --check passed, IDs are unique, and disclosure tags are balanced.
-- A live browser rendering check was unavailable in this run; no GitHub deployment was made.
+No GitHub deployment was performed.

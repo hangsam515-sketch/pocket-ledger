@@ -1,0 +1,86 @@
+# Pocket Ledger V1.7 Phase 4.2 — Development Decisions and Regression Guard
+
+**Purpose:** Keep future interface work from accidentally changing the accepted accounting behavior or breaking existing entry points. Read this note before editing the app.
+
+**Current artifact:** `index.html` in this package. Phase 4.2 adds the pixel interface and opt-in savings quests while retaining existing accounting rules.
+
+## Current UI decisions
+
+### Dashboard privacy
+
+- Dashboard summary figures, dashboard account balances, and the dashboard credit summary use the Dashboard privacy toggle and start hidden.
+- Amounts in **Recent Transactions** and **Upcoming Due Statements** remain visible.
+- **My Accounts** has an independent privacy toggle for account totals and account/card amounts.
+- The **Credit Cards** page has its own independent privacy toggle.
+- Privacy visibility is temporary and resets when leaving the corresponding page or when the app goes into the background.
+
+### Credit-card statement actions
+
+Five existing forms are presented as native expandable cards so the page is easier to scan. The forms open when their summary card is clicked:
+
+| UI action | Existing form ID | Existing behavior owner |
+| --- | --- | --- |
+| Credit card repayment | `cardPaymentForm` | Existing repayment submit handler |
+| Credit card purchase refund | `cardRefundForm` | Existing refund submit handler |
+| Credit card fee | `cardFeeForm` | Existing fee submit handler |
+| Credit Balance return to bank | `balanceRefundForm` | Existing balance-refund submit handler |
+| Credit card balance adjustment | `cardAdjustmentForm` | Existing adjustment submit handler |
+
+The disclosure changes presentation only. Each original form body, required field, input ID, preview, validation, confirmation, storage path, and submit handler must remain intact.
+
+### Bottom navigation
+
+Four frequent destinations remain visible: **Dashboard**, **Accounts**, **Credit Cards**, and **Records**. The **More** popover contains the remaining destinations: **Statements**, **Statistics**, **Budgets**, **Recurring**, and **Settings**.
+
+All nine existing page IDs remain the navigation destinations. Existing page buttons continue to call `showPage(...)`; the More menu uses native HTML popover behavior to dismiss after a destination is selected.
+
+## Non-negotiable behavior boundaries
+
+- Presentation-only requests may change HTML layout and CSS. Do not change JavaScript or accounting logic unless the owner explicitly changes that scope.
+- Do not rename or remove page IDs, form IDs, input IDs, `data-page` values, or existing submit/change handlers. Existing JavaScript finds these elements by ID and depends on them.
+- Keep each credit-card form and its controls together under its disclosure. Do not introduce nested forms or move controls to a different form.
+- Keep the original nine destinations reachable, including from the More menu. Do not hide a destination without providing a working route to it.
+- Do not alter Local Storage keys, backup format, transaction models, posting rules, account/card calculations, or credit-card history.
+- Do not clear or migrate user data as part of a visual update.
+- Do not deploy or publish to GitHub unless the owner explicitly asks.
+
+## Checks required for future UI-only changes
+
+1. Run `node --check` on the inline JavaScript.
+2. Compare the inline JavaScript before and after; it should be identical for a UI-only task.
+3. Confirm each of the five form bodies and IDs are unchanged and remain inside one disclosure each.
+4. Check for duplicate HTML IDs and balanced disclosure tags.
+5. Confirm all nine `data-page` destinations remain present and reachable.
+6. Review the UI at phone width and a wider viewport when browser access is available. Test opening and closing each card and opening More, choosing each item, and returning to a primary tab.
+7. Verify the ZIP contains `index.html`, `service-worker.js`, `manifest.json`, icons, this note, and the release report.
+
+## Phase 4.1 UI-only validation record (historical)
+
+- Inline JavaScript matches the pre-update version and passes `node --check`.
+- All five form bodies match the pre-update version.
+- No duplicate HTML IDs were found; disclosure tags are balanced.
+- All nine original page destinations are retained.
+- ZIP contents were verified.
+- A live browser rendering and phone interaction check was not completed because the available browser tool blocked local-file preview. Treat the visual interaction as pending device acceptance.
+- No GitHub deployment was made.
+
+## Files in the release package
+
+- `index.html` — app interface and existing app logic.
+- `service-worker.js`, `manifest.json`, `icons/` — existing offline/install support.
+- `README-UPDATE.txt` — release notes.
+- `PHASE4-TECHNICAL-AND-TEST-REPORT.md` — technical scope and test notes.
+- `DEVELOPMENT-DECISIONS.md` — this continuity and regression note.
+
+## Phase 4.2 pixel quests
+
+- The monthly quest uses the same 	otals() calculation as the financial report: recorded income minus expenses, with transfers excluded and Pending card purchases excluded. The goal and reward are user-entered for the first month.
+- For later months, the app proposes the median net savings from the latest three prior months that contain recorded income or expense activity, rounded down to RM 10. The user must confirm or edit the proposal. If the result is not positive, the app requests a manual target.
+- The daily quest is randomly selected once per local date, persisted so refreshes do not reroll it, and avoids repeating the prior assigned quest. A missed daily quest expires without a penalty. Completion is self-confirmed and does not create or alter a transaction.
+- Quest data is stored under pocketLedgerMissions, exported/imported with JSON backups, read-back verified on restore, and included in pre-restore rollback. Legacy backups without the field load with empty quest history.
+- The service-worker cache identifier is versioned for the new UI and mission code.
+
+### Phase 4.2 verification
+
+- JavaScript syntax and isolated quest logic checks passed for median target, manual fallback, same-day persistence, no consecutive repeat, expiry history, and mission schema validation.
+- No live phone/browser acceptance has been performed.
