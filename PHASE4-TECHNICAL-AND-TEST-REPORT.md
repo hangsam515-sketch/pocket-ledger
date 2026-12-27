@@ -100,3 +100,12 @@ Validation in this workspace covers JavaScript syntax, duplicate HTML IDs, liter
 - Verified the HTML outside the style block is byte-for-byte unchanged and JavaScript is identical to the pre-refresh source.
 - Re-ran 
 ode --check on the inline JavaScript; syntax passed.
+
+
+## Credit card form and navigation UI update
+
+- Wrapped credit-card repayment, purchase refund, card fee, Credit Balance refund, and balance adjustment forms in native expandable cards.
+- Kept four frequent destinations in the bottom bar and grouped the remaining five under More. Existing page IDs and navigation handlers are retained.
+- JavaScript is byte-for-byte unchanged; all five form bodies are unchanged. 
+ode --check passed, IDs are unique, and disclosure tags are balanced.
+- A live browser rendering check was unavailable in this run; no GitHub deployment was made.
