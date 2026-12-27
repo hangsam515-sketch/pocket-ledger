@@ -108,3 +108,18 @@ All nine existing page IDs remain the navigation destinations. Existing page but
 - Renamed the navigation item for Records to Battle and its page title to Battle Log. Existing filters and full transaction actions remain in place.
 - Removed the Character HUD privacy control. EXP, HP and Shield labels show numeric progress only, without RM. Existing level and HP calculation rules remain unchanged.
 - Phase 4.5 checks passed for inline JavaScript syntax, page routes/order, moved account elements, absence of stale Overview references, and unit-free HUD labels.
+## Phase 4.6 — EXP, Shield, HP and healing rules (owner-requested logic change)
+
+- EXP label is net assets / next level threshold (LV.n threshold = n × RM 1,000). The bar shows progress inside the current level.
+- HP has its own owner-set maximum (`hud.reserve.maxHp`), independent of the monthly savings target. Existing reserves are asked to set it once.
+- HP floors at 0; overspend beyond it is not carried as debt. HP is replayed month by month from budgets and transactions.
+- Healing unlocks only when this month's net savings >= this month's target. Available = min(net savings − already healed this month, max HP − HP). Healing adds no transaction. Heals already confirmed are not revoked by later edits.
+- Each heal stores `overAtHeal` and `maxAtHeal` so replay keeps the order of damage and healing.
+- `today()` now uses the device's local date instead of UTC.
+
+## Phase 4.7 — settlement, budget carry-over, asset ceiling, level curve
+
+- Rewards and healing are claimed for the previous month, from the 1st to the last day of the current month, then expire. Healing uses that month's net savings.
+- A month without its own total budget inherits the latest earlier one.
+- HP <= net assets, replayed at the end of each ledger day from `reserve.startDate`. Later income does not restore it; correcting the transaction that caused it does.
+- LV.n covers net assets (n-1) x 1,000 to n x 1,000 - 1.

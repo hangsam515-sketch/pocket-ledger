@@ -15,3 +15,7 @@ Phase 4.3 also adds a three-meter character HUD: net assets as EXP/level, remain
 Phase 4.4 separates the character HUD, quest board and recent transactions from Overview into a new Guild page. Guild is the first page when the app opens. Recent Transactions is labeled Battle Log, with a link to the full transaction list. The HUD has its own privacy toggle.
 
 Phase 4.5 removes Overview. Its net worth, monthly income and expenses, credit-card totals, and upcoming due statements now appear on Accounts and use the Accounts privacy toggle. Guild is renamed Character; its HUD shows numeric values without RM labels and has no separate hide control. Recent transactions were removed from Character. The navigation label is Battle and the full page title is Battle Log.
+
+Phase 4.6: separate HP maximum, HP never below 0, healing only after the monthly savings quest is met (capped by net savings), EXP shows net assets / next level, local-date fix.
+
+Phase 4.7: month-end settlement, budget carry-over, HP capped at net assets, each level spans RM 1,000.
