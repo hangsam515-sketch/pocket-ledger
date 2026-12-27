@@ -1,8 +1,8 @@
-# Pocket Ledger V1.7 Phase 4.2 — Development Decisions and Regression Guard
+# Pocket Ledger V1.7 Phase 4.3 — Development Decisions and Regression Guard
 
 **Purpose:** Keep future interface work from accidentally changing the accepted accounting behavior or breaking existing entry points. Read this note before editing the app.
 
-**Current artifact:** `index.html` in this package. Phase 4.2 adds the pixel interface and opt-in savings quests while retaining existing accounting rules.
+**Current artifact:** `index.html` in this package. Phase 4.3 adds the pixel HUD, virtual reserve, and opt-in savings quests while retaining existing accounting rules.
 
 ## Current UI decisions
 
@@ -84,3 +84,13 @@ All nine existing page IDs remain the navigation destinations. Existing page but
 
 - JavaScript syntax and isolated quest logic checks passed for median target, manual fallback, same-day persistence, no consecutive repeat, expiry history, and mission schema validation.
 - No live phone/browser acceptance has been performed.
+
+## Phase 4.3 — HUD, reserve and status
+
+- EXP and current level use current net assets. Each level spans RM 1,000; level may fall when net assets fall. `RECORD LV` stores the highest level reached.
+- Shield is the remaining current-month budget. The app’s posted expense/refund totals determine shield use; amounts over budget reduce HP one-for-one.
+- HP is a virtual earmark of existing tracked assets. The owner sets the initial reserve and can manually add more from unmarked net assets. It is not a separate account or transaction, is not added to net assets, and cannot cause a transfer.
+- HP is capped for display at the monthly savings target. If the reserve is depleted, further budget overrun is shown as an amount beyond reserve.
+- `WEAKENED` appears when HP is below the owner-selected 15% or 20% threshold (default 20%). Dashboard privacy hides the HUD amounts, tags, and fill levels.
+- Mission/HUD data remains local and travels with JSON export/import, pre-restore backup, read-back verification, rollback, and reset. Legacy backups remain supported.
+- Phase 4.3 verification: inline JavaScript syntax, static IDs/routes/required controls, isolated mission and HUD rules, and release ZIP contents. No GitHub deployment was made. Live mobile/browser acceptance remains outstanding.

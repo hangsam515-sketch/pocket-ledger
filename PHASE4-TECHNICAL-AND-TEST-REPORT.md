@@ -1,4 +1,4 @@
-# Pocket Ledger V1.7 Phase 4.1 – Dashboard Privacy and Credit Card Overview
+# Pocket Ledger V1.7 Phase 4.3 – Pixel HUD and Savings Quests
 
 **Build status:** Reviewed candidate; awaiting owner device acceptance.  
 **Baseline:** V1.7 Phase 3.0.1 (owner acceptance passed 14/14).  
@@ -105,3 +105,16 @@ Validation in this workspace covers JavaScript syntax, duplicate HTML IDs, liter
 - Static checks found no duplicate IDs and retained all ten page routes, including the new Missions page. A live browser/mobile visual acceptance check remains outstanding.
 
 No GitHub deployment was performed.
+## 9. Phase 4.3 — Pixel HUD and virtual reserve
+
+- Dashboard HUD maps net assets to EXP/level, remaining monthly budget to Shield, and the virtual savings reserve to HP. Level uses RM 1,000 bands and can decrease; the highest reached level is retained as a record tag.
+- Monthly budget overruns draw down HP one-for-one after Shield reaches zero. The reserve is a virtual earmark of existing assets. Setup and top-ups do not create transactions or change net assets.
+- The monthly savings target caps the HP meter. A user-selected 15% or 20% threshold controls the WEAKENED tag; the default is 20%.
+- Dashboard privacy masks the HUD values, tags and fill meters. New HUD settings and reserve data are included in export, import, safety backup, rollback, and reset paths.
+
+### Phase 4.3 verification
+
+- `node --check` passed for the app's inline JavaScript.
+- Isolated checks passed for savings target median/rounding and fallback; Shield-first reserve depletion; HP thresholds; level demotion and retained record level; daily assignment persistence/non-repeat/expiry; HUD schema validation; and legacy backup normalization.
+- Static review confirmed unique IDs, retained page routes and credit-card controls, and mission data in export/import/rollback/reset paths. Release archive contents were inspected.
+- No GitHub deployment was made. Browser/mobile rendering and interactive device acceptance are not claimed; the app was not exercised in a live mobile browser in this environment.
