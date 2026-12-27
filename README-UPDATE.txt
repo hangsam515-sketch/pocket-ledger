@@ -19,3 +19,5 @@ Phase 4.5 removes Overview. Its net worth, monthly income and expenses, credit-c
 Phase 4.6: separate HP maximum, HP never below 0, healing only after the monthly savings quest is met (capped by net savings), EXP shows net assets / next level, local-date fix.
 
 Phase 4.7: month-end settlement, budget carry-over, HP capped at net assets, each level spans RM 1,000.
+Accounts page: assets, card liabilities, net assets and this month's income/expense are one summary card.
+Accounts page: removed the duplicate credit-card totals (still on the Credit Cards page).
