@@ -118,3 +118,9 @@ No GitHub deployment was performed.
 - Isolated checks passed for savings target median/rounding and fallback; Shield-first reserve depletion; HP thresholds; level demotion and retained record level; daily assignment persistence/non-repeat/expiry; HUD schema validation; and legacy backup normalization.
 - Static review confirmed unique IDs, retained page routes and credit-card controls, and mission data in export/import/rollback/reset paths. Release archive contents were inspected.
 - No GitHub deployment was made. Browser/mobile rendering and interactive device acceptance are not claimed; the app was not exercised in a live mobile browser in this environment.
+## 10. Phase 4.4 — Guild landing page
+
+- Added a Guild page before Overview in the app markup and navigation. It is active by default on launch.
+- Moved the HUD, quest teaser, and recent transaction list out of Overview and into Guild. Renamed the list heading to Battle Log; its link opens the existing full Records page.
+- Added independent HUD privacy control and kept the existing Dashboard amount privacy control scoped to Overview. The app clears both privacy states when switching away or returning from the background.
+- JavaScript syntax and static DOM/navigation checks passed. Financial and mission logic was not changed. No GitHub deployment was performed; live phone acceptance remains outstanding.

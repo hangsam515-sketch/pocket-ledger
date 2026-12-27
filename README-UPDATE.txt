@@ -1,4 +1,4 @@
-Pocket Ledger V1.7 Phase 4.3 — Pixel HUD and Reserve
+Pocket Ledger V1.7 Phase 4.4 — Guild Page and Battle Log
 
 This package adds a pixel-arcade interface and local-first savings quests.
 
@@ -11,3 +11,5 @@ This package adds a pixel-arcade interface and local-first savings quests.
 Deployment remains the owner's decision. Before any deployment, export a fresh JSON backup. Do not clear Local Storage to install this update.
 See DEVELOPMENT-DECISIONS.md and PHASE4-TECHNICAL-AND-TEST-REPORT.md for the design and validation details.
 Phase 4.3 also adds a three-meter character HUD: net assets as EXP/level, remaining budget as Shield, and the virtual marked savings reserve as HP. HP target uses the current monthly savings goal. Budget overruns deduct from the reserve; manual replenishments only reclassify existing net assets and never create a transfer. Level can fall with current net assets; RECORD LV keeps the highest level. WEAKENED appears below the configured 15% or 20% HP threshold.
+
+Phase 4.4 separates the character HUD, quest board and recent transactions from Overview into a new Guild page. Guild is the first page when the app opens. Recent Transactions is labeled Battle Log, with a link to the full transaction list. The HUD has its own privacy toggle.

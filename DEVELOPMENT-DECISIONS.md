@@ -94,3 +94,10 @@ All nine existing page IDs remain the navigation destinations. Existing page but
 - `WEAKENED` appears when HP is below the owner-selected 15% or 20% threshold (default 20%). Dashboard privacy hides the HUD amounts, tags, and fill levels.
 - Mission/HUD data remains local and travels with JSON export/import, pre-restore backup, read-back verification, rollback, and reset. Legacy backups remain supported.
 - Phase 4.3 verification: inline JavaScript syntax, static IDs/routes/required controls, isolated mission and HUD rules, and release ZIP contents. No GitHub deployment was made. Live mobile/browser acceptance remains outstanding.
+## Phase 4.4 — Guild landing page
+
+- The new Guild page is the first page and the default page on launch. It contains the character HUD, quest teaser/board link, and the five most recent transactions under the Battle Log heading.
+- Overview now contains its financial summary and no longer duplicates the HUD, quest teaser, or recent transaction list.
+- The Guild HUD has its own privacy toggle. It masks level, status tags, amounts, and bar fill; leaving the Guild page or hiding the app clears the visible state.
+- Full transaction details remain on the existing Records page, reachable from Battle Log.
+- No transaction, budget, mission, backup, or account calculation was changed.
