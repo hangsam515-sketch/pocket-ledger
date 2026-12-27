@@ -93,3 +93,10 @@ Statuses: `awaiting`, `posted`, `skipped`, `cancelled`. Auto Post creates a post
 
 Validation in this workspace covers JavaScript syntax, duplicate HTML IDs, literal DOM ID references, required page/control references, credit-card selector filtering, and ZIP contents. Live browser and phone acceptance remains outstanding.
 - My Accounts has its own privacy toggle covering total assets, account balances, opening balances, card limits and available credit.
+
+## UI-only visual refresh
+
+- Refined the color palette, typography, cards, navigation bar, forms, and spacing using CSS only.
+- Verified the HTML outside the style block is byte-for-byte unchanged and JavaScript is identical to the pre-refresh source.
+- Re-ran 
+ode --check on the inline JavaScript; syntax passed.
