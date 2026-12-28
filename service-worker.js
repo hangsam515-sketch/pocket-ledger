@@ -1,4 +1,4 @@
-const CACHE = "pocket-ledger-v1-7-phase4-16-help-tips";
+const CACHE = "pocket-ledger-v1-7-phase4-17-help-wording";
 const FILES = ["./", "./index.html", "./manifest.json", "./icons/pl-icon-192.png", "./icons/pl-icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));

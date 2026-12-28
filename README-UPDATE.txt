@@ -39,3 +39,5 @@ Phase 4.14 - raid scroll status follows later repayments/salvage; older unpaid s
 Phase 4.15 - total shield is the sum of enemy shields (older months keep their saved total until re-forged); battle messages in Battle log.
 
 Phase 4.16 - battle message shown above the amount; help buttons on the Raid scrolls page.
+
+Phase 4.17 - card repayment help button beside its heading; Raid scrolls explanations in plain financial terms.
