@@ -23,3 +23,5 @@ Accounts page: assets, card liabilities, net assets and this month's income/expe
 Accounts page: removed the duplicate credit-card totals (still on the Credit Cards page).
 
 Phase 4.8: English interface, dungeon-stone pixel theme, built-in 5x7 pixel font and pixel icons. Stored data keys (including category values) are unchanged.
+
+Phase 4.9: Bag/Gear tabs with new icons, Gold and Equipped Relics page titles, RPG wording in the add-transaction form.
