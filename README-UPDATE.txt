@@ -37,3 +37,5 @@ Phase 4.13 - new pixel app icon (upload the icons folder too; old icon-192/512 c
 Phase 4.14 - raid scroll status follows later repayments/salvage; older unpaid scrolls show Carried over; due date can fall in the same month; Raid scrolls page reordered.
 
 Phase 4.15 - total shield is the sum of enemy shields (older months keep their saved total until re-forged); battle messages in Battle log.
+
+Phase 4.16 - battle message shown above the amount; help buttons on the Raid scrolls page.
