@@ -31,3 +31,5 @@ Phase 4.10 - battle-style wording across the whole app (display text only; store
 Phase 4.11 - expense categories shown as enemies (two-line names) and pixel-style option picker. Stored data unchanged.
 
 Phase 4.12 - income categories named as loot; new pixel icon for every expense and income category.
+
+Phase 4.13 - new pixel app icon (upload the icons folder too; old icon-192/512 can be deleted) and hero avatar with upload in Game menu.
