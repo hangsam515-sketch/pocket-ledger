@@ -2,13 +2,13 @@
   "id": "./",
   "name": "Pocket Ledger - Personal Finance",
   "short_name": "Pocket Ledger",
-  "description": "個人收入、支出、帳戶及預算管理工具",
+  "description": "Personal income, expense, account and budget tracker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#f5f7fb",
-  "lang": "zh-Hant",
+  "background_color": "#14142a",
+  "theme_color": "#14142a",
+  "lang": "en",
   "icons": [
     {
       "src": "./icons/icon-192.png",

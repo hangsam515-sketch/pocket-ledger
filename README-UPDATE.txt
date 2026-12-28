@@ -21,3 +21,5 @@ Phase 4.6: separate HP maximum, HP never below 0, healing only after the monthly
 Phase 4.7: month-end settlement, budget carry-over, HP capped at net assets, each level spans RM 1,000.
 Accounts page: assets, card liabilities, net assets and this month's income/expense are one summary card.
 Accounts page: removed the duplicate credit-card totals (still on the Credit Cards page).
+
+Phase 4.8: English interface, dungeon-stone pixel theme, built-in 5x7 pixel font and pixel icons. Stored data keys (including category values) are unchanged.
