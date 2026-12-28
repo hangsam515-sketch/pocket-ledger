@@ -25,3 +25,7 @@ Accounts page: removed the duplicate credit-card totals (still on the Credit Car
 Phase 4.8: English interface, dungeon-stone pixel theme, built-in 5x7 pixel font and pixel icons. Stored data keys (including category values) are unchanged.
 
 Phase 4.9: Bag/Gear tabs with new icons, Gold and Equipped Relics page titles, RPG wording in the add-transaction form.
+
+Phase 4.10 - battle-style wording across the whole app (display text only; stored data unchanged).
+
+Phase 4.11 - expense categories shown as enemies (two-line names) and pixel-style option picker. Stored data unchanged.
