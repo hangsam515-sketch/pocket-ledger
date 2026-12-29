@@ -57,3 +57,5 @@ Phase 4.23 - Card tools moved into Gear (status, Repair, History, Fix a problem)
 Phase 4.24 - Reconcile a storage in Bag (balance-only correction, undo latest); backup reminder in the Scout report after 7 days.
 
 Phase 4.25 - Reconcile renamed Recount; English / Traditional Chinese switch in Camp menu (display only).
+
+Phase 4.26 - Buttons no longer stay white after a tap (removed leftover light hover styles).
