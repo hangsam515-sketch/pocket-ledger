@@ -47,3 +47,5 @@ Phase 4.18 - Campfire zero-spend check-in: streak, safe days, titles, trophies, 
 Phase 4.19 - Skill bar: up to four one-tap expenses on the Hero page.
 
 Phase 4.20 - Scout report: read-only daily summary at the top of the Hero page.
+
+Phase 4.21 - Bestiary: read-only page with one profile per expense enemy, opened from the Hero page.
