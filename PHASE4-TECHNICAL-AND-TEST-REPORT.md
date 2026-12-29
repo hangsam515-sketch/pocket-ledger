@@ -134,3 +134,33 @@ No GitHub deployment was performed.
 ### Phase 4.5 post-review correction
 
 A packaging review found that the first Phase 4.5 candidate omitted shared transaction and account rendering functions, which stopped the app during startup. The functions were restored from the reviewed Phase 4.4 baseline, while retaining the new page structure. The corrected inline script passes `node --check`; static checks confirm the shared render functions exist and every page has a matching route. The replacement archive below contains this corrected build.
+## V1.8 Phase 1A — Financial Engine Audit candidate (2026-12-29)
+
+Owner decisions: Safe Day A; Monthly Settlement A; EXP A.
+
+Implemented in the candidate:
+- Added as-of-date-aware balance and transaction-total APIs (`bal`, `totalAssets`, `totalCardLiabilities`, `netAssets`, `getTransactionTotals`, `getPeriodTotals`, `getAccountBalances`, `getNetAssets`).
+- Current-month Reserve HP now uses only financial activity through local `today()`; future-dated transactions no longer reduce current HP.
+- Safe Day ignores Pending expenses; Campfire shows a separate Pending purchase warning.
+- Added `PHASE1A-FINANCIAL-ENGINE-AUDIT.md` and `phase1a-tests.js`.
+
+Validation:
+- Inline JavaScript syntax check passed.
+- Eight isolated calculation assertions passed against extracted functions from the candidate HTML.
+- Browser/mobile acceptance, full statement-allocation matrix and backup/restore regression remain outstanding.
+
+Known limitation: no explicit fixed-vs-discretionary transaction field exists. The candidate conservatively treats every Posted expense as discretionary for Safe Day until that classification is designed. This is documented and must not be silently relaxed.
+
+No GitHub deployment or live-data modification was performed. V1.7 Phase 4.30 remains the rollback baseline.
+
+---
+
+# V1.8 Phase 1B/1C Addendum (2026-12-29)
+
+- Fixed post-statement repayment attribution to respect exact statement allocations and avoid duplicate credit against older carried statements.
+- Added strict ISO calendar date validation and credit-card statement/payment allocation integrity checks to backup validation.
+- Added immutable monthly settlement snapshots and amended revisions in the existing mission-data backup path.
+- Added historical HP replay for settlement opening/closing balances.
+- Regression evidence: Phase 1A 8/8; Phase 1B/1C 31/31; combined 39/39.
+- No deployment or live user-data migration performed. Browser/device acceptance remains outstanding.
+- See `PHASE1B-1C-REGRESSION-AND-FIX-REPORT.md` for detailed cases and limitations.

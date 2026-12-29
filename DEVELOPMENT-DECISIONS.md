@@ -123,3 +123,33 @@ All nine existing page IDs remain the navigation destinations. Existing page but
 - A month without its own total budget inherits the latest earlier one.
 - HP <= net assets, replayed at the end of each ledger day from `reserve.startDate`. Later income does not restore it; correcting the transaction that caused it does.
 - LV.n covers net assets (n-1) x 1,000 to n x 1,000 - 1.
+
+## V1.8 Owner decisions — 2026-12-29
+
+1. **Safe Day: Option A.** Pending card purchases do not invalidate Safe Day; Posted discretionary expenses do. Pending purchases must be shown as a separate warning. The current schema does not distinguish fixed bills from discretionary expenses, so Phase 1A conservatively counts all Posted expenses until an explicit classification is designed.
+2. **Monthly Settlement: Option A.** Preserve the original settlement snapshot and create an amended settlement when later edits materially change the period. Never silently overwrite a previously claimed result. Snapshot implementation is scheduled after Phase 1A.
+3. **EXP: Option A.** Preserve Net Assets-derived Level as a financial milestone. Add separate earned Quest/Achievement XP; XP must never alter Net Assets or create financial transactions.
+
+## V1.8 Phase 1A implementation note
+
+- Added an as-of-date-aware Financial Calculation Layer to the candidate `index.html`.
+- Corrected current-month Reserve HP replay so future-dated expenses do not damage today's HP.
+- Updated Safe Day to ignore Pending expenses, use one Posted-expense predicate for counts/titles/trophies, and show a Pending warning in Campfire.
+- Original V1.7 Phase 4.30 ZIP remains the rollback baseline. No deployment or live Local Storage changes were made.
+
+## V1.8 Phase 1A–1C owner decisions and implementation addendum
+
+**Owner-confirmed decisions (2026-12-29):**
+- Safe Day = A: Pending expense activity does not break a Safe Day; Posted expense activity does. Pending activity is shown separately.
+- Monthly Settlement = A: preserve the original settlement snapshot; subsequent qualifying source-data changes create a new amended revision. Never overwrite the original.
+- EXP = A: retain the existing Net Assets-derived financial Level and add Quest/Achievement XP as a separate future RPG metric. XP must not change financial balances.
+
+**Phase 1B/1C implementation notes:**
+- Statement repayment credit is attributed to the exact saved statement allocation. It is not repeated against older carried statements.
+- Legacy repayments without an allocation are assigned only to the latest statement closed on the repayment date.
+- Backup validation checks statement periods, payment allocations, unique repayment transaction links and strict calendar dates.
+- Monthly settlement records are stored in `missionData.settlements`, included in JSON backup/restore and pre-restore rollback, and normalized to an empty list for legacy backups.
+- Original settlement snapshots are created on the first Quest render after month rollover. Later source changes are surfaced for explicit amended settlement creation.
+- The HP reserve ledger supports historical as-of-date replay for month-end snapshots.
+
+**Candidate status:** Phase 1B/1C regression suite passed (31/31); Phase 1A suite passed (8/8). No GitHub deployment or live-data migration has been performed. Browser/device acceptance remains outstanding. V1.7 Phase 4.30 remains the rollback baseline.
