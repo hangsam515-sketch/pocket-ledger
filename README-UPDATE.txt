@@ -59,3 +59,5 @@ Phase 4.24 - Reconcile a storage in Bag (balance-only correction, undo latest); 
 Phase 4.25 - Reconcile renamed Recount; English / Traditional Chinese switch in Camp menu (display only).
 
 Phase 4.26 - Buttons no longer stay white after a tap (removed leftover light hover styles).
+
+Phase 4.27 - Daily quests (Guild, Alchemist, Blacksmith), repayment bounty, renown and selectable titles. Replaces the old single daily quest.
