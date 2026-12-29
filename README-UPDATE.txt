@@ -53,3 +53,7 @@ Phase 4.21 - Bestiary: read-only page with one profile per expense enemy, opened
 Phase 4.22 - Bestiary moved below Trophies; battle action button shows crossed swords.
 
 Phase 4.23 - Card tools moved into Gear (status, Repair, History, Fix a problem); Raid scrolls page removed; plain finance wording. Calculations unchanged.
+
+Phase 4.24 - Reconcile a storage in Bag (balance-only correction, undo latest); backup reminder in the Scout report after 7 days.
+
+Phase 4.25 - Reconcile renamed Recount; English / Traditional Chinese switch in Camp menu (display only).
