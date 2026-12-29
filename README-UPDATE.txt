@@ -63,3 +63,5 @@ Phase 4.26 - Buttons no longer stay white after a tap (removed leftover light ho
 Phase 4.27 - Daily quests (Guild, Alchemist, Blacksmith), repayment bounty, renown and selectable titles. Replaces the old single daily quest.
 
 Phase 4.28: Quests has its own tab; reserve, food limit and HUD settings moved to Game menu; Repair due list removed from Bag; red dots on Gear (repair due within 7 days or overdue) and Quests (results to claim).
+
+Phase 4.29: Reserve, food limit and HUD settings sit between Hero avatar and Save data in Game menu.
