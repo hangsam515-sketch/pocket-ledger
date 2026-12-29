@@ -51,3 +51,5 @@ Phase 4.20 - Scout report: read-only daily summary at the top of the Hero page.
 Phase 4.21 - Bestiary: read-only page with one profile per expense enemy, opened from the Hero page.
 
 Phase 4.22 - Bestiary moved below Trophies; battle action button shows crossed swords.
+
+Phase 4.23 - Card tools moved into Gear (status, Repair, History, Fix a problem); Raid scrolls page removed; plain finance wording. Calculations unchanged.
