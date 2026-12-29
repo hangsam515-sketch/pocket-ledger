@@ -41,3 +41,5 @@ Phase 4.15 - total shield is the sum of enemy shields (older months keep their s
 Phase 4.16 - battle message shown above the amount; help buttons on the Raid scrolls page.
 
 Phase 4.17 - card repayment help button beside its heading; Raid scrolls explanations in plain financial terms.
+
+Phase 4.18 - Campfire zero-spend check-in: streak, safe days, titles, trophies, Safe Passage entries. No EXP/HP rewards.
