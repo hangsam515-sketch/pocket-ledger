@@ -43,3 +43,7 @@ Phase 4.16 - battle message shown above the amount; help buttons on the Raid scr
 Phase 4.17 - card repayment help button beside its heading; Raid scrolls explanations in plain financial terms.
 
 Phase 4.18 - Campfire zero-spend check-in: streak, safe days, titles, trophies, Safe Passage entries. No EXP/HP rewards.
+
+Phase 4.19 - Skill bar: up to four one-tap expenses on the Hero page.
+
+Phase 4.20 - Scout report: read-only daily summary at the top of the Hero page.
