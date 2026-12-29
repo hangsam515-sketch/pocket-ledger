@@ -65,3 +65,5 @@ Phase 4.27 - Daily quests (Guild, Alchemist, Blacksmith), repayment bounty, reno
 Phase 4.28: Quests has its own tab; reserve, food limit and HUD settings moved to Game menu; Repair due list removed from Bag; red dots on Gear (repair due within 7 days or overdue) and Quests (results to claim).
 
 Phase 4.29: Reserve, food limit and HUD settings sit between Hero avatar and Save data in Game menu.
+
+Phase 4.30: Optional 6-digit screen lock (Game menu). Relocks after 5 minutes away or when the app is closed; a reload does not ask again. Recovery code for a forgotten passcode. Screen only: data and save files are not encrypted.
