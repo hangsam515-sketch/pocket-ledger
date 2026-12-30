@@ -160,7 +160,7 @@ function runFunctions(ctx, names) { vm.runInContext(names.map(extractFunction).j
     recurringRules:[
       {id:'auto',active:true,type:'expense',frequency:'monthly',postingMode:'auto',startDate:'2026-01-31',amount:10,accountId:'bank',category:'Food'},
       {id:'confirm',active:true,type:'expense',frequency:'monthly',postingMode:'confirm',startDate:'2026-01-31',amount:20,accountId:'bank',category:'Food'}
-    ], accountIsActive:()=>true, saveRecurring:()=>{}, save:()=>{}, render:()=>{}, renderRecurring:()=>{}, alert:()=>{}
+    ], accountIsActive:()=>true, bossAttackForTransaction:()=>{}, saveRecurring:()=>{}, save:()=>{}, render:()=>{}, renderRecurring:()=>{}, alert:()=>{}
   });
   runFunctions(runCtx,['addMonthsClamped','addYearsClamped','occurrenceDates','generateRecurring']);
   test('recurring catch-up generates each due date once and does not duplicate on relaunch',()=>{

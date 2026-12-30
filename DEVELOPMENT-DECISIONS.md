@@ -153,3 +153,81 @@ All nine existing page IDs remain the navigation destinations. Existing page but
 - The HP reserve ledger supports historical as-of-date replay for month-end snapshots.
 
 **Candidate status:** Phase 1B/1C regression suite passed (31/31); Phase 1A suite passed (8/8). No GitHub deployment or live-data migration has been performed. Browser/device acceptance remains outstanding. V1.7 Phase 4.30 remains the rollback baseline.
+
+## V1.8 Weekly Boss Hunt foundation — owner decisions and implementation note
+
+Owner-confirmed design decisions:
+- Weekly boss runs Monday 00:00 through Sunday 23:59 (Malaysia local time); each boss starts at 1,000 HP.
+- Daily first effective attack is 100 base damage; later attacks are 40 base damage; daily base damage cap is 300.
+- Cash, Bank and E-Wallet are physical-weapon presentation; credit card is magic presentation with the same damage.
+- Campfire check-in and future qualifying finance-management skills share the same daily first-strike state and daily cap.
+- Only Posted expenses trigger transaction attacks. Pending expenses do not; posting later triggers once.
+- Deleting a linked transaction restores its recorded actual damage. Editing its amount does not change the original damage. Deletion does not reset daily first strike or daily damage usage.
+- Deleting a transaction after Victory revives the current-week boss; the player must defeat it again.
+- If an old-week transaction is deleted after a new boss has appeared, only the archived boss history and badge state are updated; the old battle is not reopened and the current boss is unaffected.
+- Refunds do not change original attack damage or monster HP. Proposed flavor: Blacksmith repair for refunds returned to Cash/Bank/E-Wallet, Temple mana restoration for refunds returned to credit card. Facility mechanics remain to be specified.
+- Week ends with Failed if boss HP remains above zero; early Victory immediately ends the hunt and waits for the next weekly boss.
+- No monthly budget means neutral defence.
+
+Implementation status in this candidate:
+- Weekly Boss state, base damage engine, Posted-expense integration, today's Campfire attack, transaction deletion recovery, and weekly rollover persistence are implemented.
+- Monthly budget defence curve is not yet implemented because the complete formula is not approved; neutral defence is used explicitly in this candidate.
+- Blacksmith/Temple, further finance-management skill attacks, final badge/archive UI, and browser/mobile acceptance remain pending.
+- Candidate remains undeployed; no live data migration was performed.
+
+## Weekly Boss Hunt — Phase 2 presentation and archive update
+
+- Added account-aware attack presentation: Cash, Bank and E-Wallet show physical weapon icons; Credit Card shows magic; Campfire shows ranged attack; finance-skill event type has a dedicated skill presentation slot. Damage values remain unchanged.
+- Added explicit badge status labels (Not earned, Earned, Revoked / awaiting re-defeat, Re-earned).
+- Added an archived weekly hunt history panel showing week range, final boss status, remaining HP and badge status. The panel is read-only and does not alter battle or financial state.
+- Kept the monthly budget defence formula neutral and visibly marked as pending owner approval. No inferred formula was implemented.
+- Blacksmith / Temple mechanics remain a design item only. Refunds continue to leave original Battle damage and boss HP unchanged. No repair resource, mana resource, durability or magic cost has been introduced.
+- Updated service-worker cache version to avoid serving the previous candidate's cached UI.
+- Regression tests: Phase 1A 8/8; Phase 1B/1C 31/31; Weekly Boss isolated tests 17/17. JavaScript syntax and static ID checks passed. Browser/mobile acceptance remains outstanding.
+
+
+## Candidate 4 — Weekly Boss collection and codex (2026-12-30)
+- Badge collection is derived from current/history records with badgeStatus earned or re-earned. One monster occupies one collection slot regardless of repeat victories.
+- Weekly Monster Codex discovery is based on encountering a monster in a weekly record; failed hunts reveal the monster but do not award its badge.
+- No separate badge ledger is created; no finance or transaction data is modified.
+- Custom artwork remains deferred; current icons are emoji placeholders.
+
+## Candidate 5 — Accessibility presentation pass (2026-12-30)
+
+- Weekly Boss HP now exposes progress-bar semantics and accessible current/max HP values.
+- Badge collection summary uses a polite live region.
+- Badge and codex slots expose descriptive accessible labels; decorative icons are hidden from assistive technology.
+- No financial, transaction, combat damage, badge eligibility, or persistence rules changed.
+- Validation: Phase 1A 8/8; Phase 1B/1C 31/31; Weekly Boss 26/26; inline JavaScript syntax and manifest JSON passed.
+
+
+### Candidate 6 — Battle Experience visual layer
+- Visual-only feedback: hit shake, credit-card magic pulse, Campfire ranged flash, attack-log entrance, victory glow.
+- Reduced-motion preferences disable animations.
+- Existing financial engine and Weekly Boss damage rules remain unchanged.
+- Browser/mobile acceptance remains required before deployment.
+
+## Candidate 7 — Victory summary presentation (2026-12-30)
+
+- Added a dedicated victory settlement panel with total active damage, active attack count, base damage, and badge status.
+- Reversed attacks are excluded from the displayed totals and their count is disclosed.
+- The panel is derived from existing Weekly Boss events and creates no new ledger, reward record, or financial write.
+- No combat formula or accounting rule was changed.
+- Automated validation: Phase 1A 8/8; Phase 1B/1C 31/31; Weekly Boss functional 26/26; visual checks 5/5; victory summary checks 4/4; inline JS syntax 4/4; manifest JSON passed.
+- Browser/mobile acceptance and deployment are still pending.
+
+## Candidate 8 — Mobile layout and Battle Log accessibility (2026-12-30)
+
+- Added responsive rules at 420px and 340px for Weekly Boss, Victory Summary, Hunt History and collection layouts.
+- Added labelled list semantics and per-event accessible descriptions to the daily attack log.
+- Preserved reduced-motion behavior.
+- No financial, transaction, boss damage, badge, or reward rules changed.
+- Automated validation: Phase 1A 8/8; Phase 1B/1C 31/31; Weekly Boss 26/26; visual 5/5; victory summary 4/4; Candidate 8 responsive/accessibility 6/6; JavaScript syntax and manifest JSON passed.
+- Browser/device acceptance and deployment remain pending.
+
+
+## Candidate 11 — History Search and Detail
+- Owner requested continued development; Candidate 11 adds presentation-only history search and outcome filtering.
+- All archived records are rendered instead of limiting the view to the latest eight.
+- Attack details are expandable and clearly label reversed events.
+- No finance, transaction or migration logic changed.
