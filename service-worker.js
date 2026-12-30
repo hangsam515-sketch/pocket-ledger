@@ -1,4 +1,4 @@
-const CACHE = "pocket-ledger-v1-8-weekly-boss-candidate-28";
+const CACHE = "pocket-ledger-v1-8-weekly-boss-candidate-29";
 const FILES = ["./", "./index.html", "./manifest.json", "./icons/pl-icon-192.png", "./icons/pl-icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
