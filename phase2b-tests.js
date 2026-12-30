@@ -41,7 +41,7 @@ let missionData={rpg:emptyRpgData('2026-01-01T00:00:00Z'),months:{},settlements:
 // Phase 2A schema v1 migration preserves the XP ledger and starts with Adventurer.
 const legacy={schemaVersion:1,activatedAt:'2026-01-01T00:00:00Z',profile:{activeClassId:'adventurer',unlockedClassIds:['adventurer'],avatarId:'default'},xpLedger:[{eventId:'old',sourceType:'quest.daily',sourceId:'d1',periodKey:'2026-01',xp:10,awardedAt:'2026-01-02T00:00:00Z',rulesVersion:1,reversedAt:null}]};
 assert.equal(validRpgData(legacy),true);
-const migrated=normalizeRpgData(legacy);assert.equal(migrated.schemaVersion,2);assert.equal(migrated.xpLedger.length,1);assert.deepEqual(Array.from(migrated.profile.unlockedClassIds),['adventurer']);assert.equal(validRpgData(migrated),true);
+const migrated=normalizeRpgData(legacy);assert.equal(migrated.schemaVersion,3);assert.equal(migrated.xpLedger.length,1);assert.deepEqual(Array.from(migrated.profile.unlockedClassIds),['adventurer']);assert.equal(validRpgData(migrated),true);
 // STR: two achieved targets and one missed target; only latest six qualifying closed months.
 for(const [key,target,net] of [['2026-07',500,600],['2026-08',500,300],['2026-09',400,450]]){missionData.months[key]={target,reward:'x'};missionData.settlements.push({id:'st-'+key,monthKey:key,revision:1,kind:'original',fingerprint:'x',createdAt:key+'-30T00:00:00Z',snapshot:{monthKey:key,financials:{netSavings:net}}})}
 missionData.rpg=emptyRpgData('2026-01-01T00:00:00Z');
