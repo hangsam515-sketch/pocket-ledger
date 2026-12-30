@@ -1,0 +1,9 @@
+PASS pending purchase excluded; posted purchase, repayment and refund included
+PASS as-of bank balance excludes future transaction
+PASS card refund excluded from income
+PASS refund deducted from posted expense; pending excluded; future-dated expense remains in full-period total
+PASS period totals honor as-of date
+PASS current-month HP excludes future-dated spending
+PASS Pending purchase does not break Safe Day
+PASS Posted expense breaks Safe Day
+All Phase 1A isolated tests passed.

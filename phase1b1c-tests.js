@@ -267,13 +267,16 @@ function runFunctions(ctx, names) { vm.runInContext(names.map(extractFunction).j
 // 7. Settlement backup schema and local normalization retain immutable revisions.
 {
   const QUEST_DAILY_TASKS=[{id:'ledger-check'},{id:'spending-scout'},{id:'budget-radar'},{id:'savings-signal'}];
-  const ctx=makeContext({QUEST_DAILY_TASKS,isValidISODate:value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value)),validAvatar:()=>false,cleanSkills:()=>[],cleanQuests:()=>({}),validDay:()=>false,cleanDays:()=>[]});
-  runFunctions(ctx,['emptyMissionData','validMissionData','normalizeMissionData']);
+  const ctx=makeContext({QUEST_DAILY_TASKS,RPG_CLASS_CATALOG:{adventurer:{name:'Adventurer'}},isValidISODate:value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value)),validAvatar:()=>false,cleanSkills:()=>[],cleanQuests:()=>({}),validDay:()=>false,cleanDays:()=>[]});
+  runFunctions(ctx,['emptyRpgData','validRpgData','normalizeRpgData','emptyMissionData','validMissionData','normalizeMissionData']);
   const valid={months:{},settlements:[{id:'s1',monthKey:'2026-11',revision:1,kind:'original',createdAt:'2026-12-01T00:00:00.000Z',fingerprint:'f1',snapshot:{monthKey:'2026-11',periodStart:'2026-11-01',periodEnd:'2026-11-30',financials:{netSavings:250}}},{id:'s2',monthKey:'2026-11',revision:2,kind:'amended',createdAt:'2026-12-02T00:00:00.000Z',fingerprint:'f2',snapshot:{monthKey:'2026-11',periodStart:'2026-11-01',periodEnd:'2026-11-30',financials:{netSavings:230}}}]};
   test('settlement validator accepts original plus amended history',()=>assert(ctx.validMissionData(valid),'valid settlement history rejected'));
   test('settlement validator rejects duplicate revisions',()=>{const bad=JSON.parse(JSON.stringify(valid));bad.settlements[1].revision=1;assert(!ctx.validMissionData(bad),'duplicate revision should fail')});
   test('mission normalizer preserves settlement history',()=>{const normalized=ctx.normalizeMissionData(valid);assert(normalized.settlements.length===2,'settlements not preserved');assert(normalized.settlements[0].kind==='original'&&normalized.settlements[1].kind==='amended','revision kinds lost')});
   test('legacy mission data receives an empty settlement list',()=>{const normalized=ctx.normalizeMissionData({months:{}});assert(Array.isArray(normalized.settlements)&&normalized.settlements.length===0,'legacy default missing')});
+  test('legacy mission data initializes RPG progression as Adventurer',()=>{const normalized=ctx.normalizeMissionData({months:{}});assert(normalized.rpg.profile.activeClassId==='adventurer'&&normalized.rpg.xpLedger.length===0,'Adventurer migration missing')});
+  test('RPG progression data passes backup validation',()=>{const withRpg={...valid,rpg:ctx.emptyRpgData('2026-12-30T00:00:00.000Z')};assert(ctx.validMissionData(withRpg),'valid RPG data rejected')});
+  test('malformed RPG XP ledger is rejected by backup validation',()=>{const withRpg={...valid,rpg:ctx.emptyRpgData('2026-12-30T00:00:00.000Z')};withRpg.rpg.xpLedger=[{eventId:'bad',sourceType:'quest',sourceId:'x',xp:-5,awardedAt:'2026-12-30T00:00:00Z',rulesVersion:1}];assert(!ctx.validMissionData(withRpg),'negative XP should be rejected')});
 }
 
 console.log(`\nPhase 1B/1C regression results: ${passed} passed, ${failed} failed.`);
