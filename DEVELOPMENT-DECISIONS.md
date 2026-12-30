@@ -231,3 +231,58 @@ Implementation status in this candidate:
 - All archived records are rendered instead of limiting the view to the latest eight.
 - Attack details are expandable and clearly label reversed events.
 - No finance, transaction or migration logic changed.
+
+## Candidate 12 — Phase 3.5 Codex, Badge Detail and Integrity
+- Added expandable detail cards for Monster Codex and Badge Collection.
+- Added original short lore, role descriptors and finance-awareness field notes for the ten existing roster entries; undiscovered monsters remain undisclosed in the Codex.
+- Badge detail shows first earned week, latest victory week and total victories, derived from existing records.
+- Added a read-only structural integrity check for weekly boss/event IDs, dates, HP ranges, allowed statuses, non-negative damage, duplicate active transaction attacks, and victory/badge consistency.
+- No automatic repair or persistent data mutation occurs during the integrity check.
+- No financial engine, transaction schema, combat damage, or badge eligibility rules changed.
+- Tests: Phase 1A 8/8; Phase 1B/1C 31/31; Weekly Boss 26/26; visual 5/5; victory 4/4; archive 6/6; source/badge 9/9; history 9/9; Phase 3.5 13/13; inline JS syntax and manifest passed.
+
+## Candidate 13 — Phase 3.6 Codex Search and Badge Collection Polish
+- Added static field categories to the ten existing Weekly Boss roster entries.
+- Added Monster Codex search across revealed entry details, plus category and discovery filters.
+- Unrevealed monster lore remains concealed and is not included in searchable metadata until the monster has been encountered.
+- Added Badge Collection search, earned/locked filters, and accessible collection completion progress.
+- Filter state is transient and does not persist. Badge completion is derived from existing records.
+- No finance, transaction, combat damage, badge eligibility, or storage schema changes.
+- Updated service worker cache identifier to candidate-13.
+
+## Candidate 14 — Phase 3.7
+- Added a derived Collection Field Report: encountered monsters, unique earned badges, total victories, and category-level encounter/badge progress.
+- Added a direct link from the report to Monster Codex.
+- Added stable roster-key metadata to Codex entries.
+- All values are derived from existing Weekly Boss history; no new persistent data or finance changes.
+- Service worker cache identifier bumped to candidate-14.
+- Automated Phase 3.7 tests: 10 passed, 0 failed; all prior regression suites passed.
+
+## Candidate 15 — Phase 3.8 Badge Collection Milestones
+- Added presentation-only badge grades derived from recorded wins: First Mark (1), Veteran (2–3), Champion (4–6), Legend (7+); zero wins remains Locked.
+- Grade counts and labels are read-only summaries. They do not affect rewards, combat, damage, finance, or persistent data.
+- Existing candidate-14 behavior and all financial logic remain unchanged.
+- Updated service-worker cache to candidate-15.
+
+## Candidate 16 — Phase 3.9 Monthly and Yearly Hunt Performance
+- Added read-only monthly and yearly aggregation from retained Weekly Boss history.
+- Monthly chart displays the latest six calendar months; yearly table displays up to five years present in retained records.
+- Hunts count all valid weekly records; confirmed victories require `status: victory` and badge status `earned` or `re-earned`. Failed hunts remain in the denominator; archived recovery/revoked records do not count as wins.
+- Statistics are derived only; no new persistent fields, ledger, finance writes, rewards, or combat changes.
+- Updated service-worker cache identifier to candidate-16.
+- Tests: Phase 1A 8/8; Phase 1B/1C 31/31; Weekly Boss 26/26; Phase 3.5 13/13; Phase 3.6 12/12; Phase 3.7 10/10; Phase 3.8 15/15; Phase 3.9 10/10; manifest passed.
+- Browser/mobile acceptance and deployment remain pending.
+
+## Candidate 17 / Phase 3.10
+- Approved implementation scope: cross-navigation between Badge Collection and Monster Codex; badge grade distribution shown with Hunt Performance; read-only long-term history integrity checks.
+- Stable monster keys are the shared identity for both collection views.
+- Integrity checks report anomalies only; no automatic data repair/deletion.
+- No new persisted data, no financial engine changes, and no changes to Weekly Boss attack/damage rules.
+- Candidate 16 retained as rollback baseline.
+
+## Candidate 18 / Phase 3.11
+- Added an integration-level regression suite spanning Weekly Boss records, badge collection, Monster Codex discovery, display grades, monthly/yearly summaries, cross-navigation markup, and the read-only integrity audit.
+- Verified archived recovery and failed hunts are excluded from confirmed victory totals.
+- Verified integrity checks detect duplicate record IDs, duplicate weeks, duplicate event IDs, duplicate active transaction attacks, and badge/outcome mismatches without mutating source data.
+- No product behaviour, financial logic, transaction schema, or persisted data fields changed.
+- Service-worker cache identifier advanced to Candidate 18.

@@ -1,0 +1,143 @@
+===== phase1a-tests.js =====
+PASS pending purchase excluded; posted purchase, repayment and refund included
+PASS as-of bank balance excludes future transaction
+PASS card refund excluded from income
+PASS refund deducted from posted expense; pending excluded; future-dated expense remains in full-period total
+PASS period totals honor as-of date
+PASS current-month HP excludes future-dated spending
+PASS Pending purchase does not break Safe Day
+PASS Posted expense breaks Safe Day
+All Phase 1A isolated tests passed.
+===== phase1b1c-tests.js =====
+PASS payment allocated to February is not also credited to January
+PASS carried statement is not offered as a second payable balance
+PASS partial allocation reduces only the allocated statement
+PASS payment allocation preview respects latest open statement and leaves overpayment unallocated
+PASS legacy unallocated payment is assigned only to latest closed statement
+PASS post-statement refund and liability credit are not duplicated across old statements
+PASS statement build includes only posted transactions and all liability components once
+PASS legacy backup without settlement data remains valid
+PASS impossible calendar date is rejected
+PASS invalid statement period is rejected
+PASS payment allocations cannot exceed payment amount or statement closing balance
+PASS duplicate statement allocation within one payment is rejected
+PASS new settlement data is accepted when structurally valid
+PASS malformed settlement history is rejected by backup validation
+PASS impossible recurring start date is rejected
+PASS malformed optional statement array is rejected without throwing
+PASS null allocation entries are rejected without throwing
+PASS monthly recurring dates preserve the intended 31st across short months
+PASS yearly recurring dates clamp leap day safely
+PASS recurring catch-up generates each due date once and does not duplicate on relaunch
+PASS month-end snapshot records net savings, target and budget values
+PASS later transaction change creates an amended snapshot without overwriting original
+PASS unchanged settlement is idempotent and does not create duplicate revisions
+PASS month rollover helper creates an original once and is idempotent
+PASS historical HP replay excludes transactions after its as-of date
+PASS first reserve month settlement uses initial reserve as opening HP
+PASS settlement before reserve creation records no HP instead of a false zero reserve
+PASS settlement validator accepts original plus amended history
+PASS settlement validator rejects duplicate revisions
+PASS mission normalizer preserves settlement history
+PASS legacy mission data receives an empty settlement list
+
+Phase 1B/1C regression results: 31 passed, 0 failed.
+===== weekly-boss-tests.js =====
+Weekly Boss isolated tests: 26 passed, 0 failed.
+Weekly Boss visual feedback checks: 5 passed, 0 failed.
+Weekly Boss victory summary checks: 4 passed, 0 failed.
+Candidate 9 archive outcome checks: 6 passed, 0 failed.
+Candidate 10 source and badge detail checks: 9 passed, 0 failed.
+Candidate 11 history search, filters and detail checks: 9 passed, 0 failed.
+===== phase3-5-tests.js =====
+Phase 3.5 Codex, Badge Detail and Data Integrity: 13 passed, 0 failed.
+===== phase3-6-tests.js =====
+Phase 3.6 Codex Search, Category Filters, Badge Completion and Collection Filters: 12 passed, 0 failed.
+===== phase3-7-tests.js =====
+Phase 3.7 Collection Field Report, Category Progress and Codex Integration: 10 passed, 0 failed.
+===== phase3-8-tests.js =====
+Phase 3.8 Badge Display Grades, Milestone Summary and Data Derivation: 15 passed, 0 failed.
+===== phase3-9-tests.js =====
+Phase 3.9 Monthly/Yearly Hunt Statistics: 10 passed, 0 failed.
+===== phase3-10-tests.js =====
+Phase 3.10 Cross Navigation & Long-term Integrity: 12 passed, 0 failed.
+===== phase3-11-tests.js =====
+Phase 3.11 Weekly Boss Integration: 16 passed, 0 failed.
+===== phase3-12-tests.js =====
+PASS service worker cache uses Candidate 18 identifier
+PASS install precaches app shell and manifest
+PASS activation removes only obsolete Pocket Ledger caches
+PASS navigation uses network-first with cached fallback
+PASS non-GET requests are not intercepted
+PASS cross-origin requests are not intercepted
+PASS all prior phase cache assertions reference current cache version
+node:assert:801
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /phase3-12-tests\.js/. Input:
+
+'Pocket Ledger V1.8 – Weekly Boss Foundation Candidate 18\n' +
+  '\n' +
+  'Based on Candidate 17. Phase 3.11 adds end-to-end integration regression checks across weekly hunt history, badge collection, monster discovery, grade milestones, period summaries, cross-navigation, and read-only integrity auditing.\n' +
+  '\n' +
+  'No financial engine, transaction, credit-card, refund, budget, recurring transaction, or boss-damage calculation changes were made. No new Local Storage keys or persisted fields were added.\n' +
+  '\n' +
+  'Run tests:\n' +
+  '  node phase1a-tests.js\n' +
+  '  node phase1b1c-tests.js\n' +
+  '  node weekly-boss-tests.js\n' +
+  '  node phase3-5-tests.js\n' +
+  '  node phase3-6-tests.js\n' +
+  '  node phase3-7-tests.js\n' +
+  '  node phase3-8-tests.js\n' +
+  '  node phase3-9-tests.js\n' +
+  '  node phase3-10-tests.js\n' +
+  '  node phase3-11-tests.js\n' +
+  '\n' +
+  'Browser/mobile acceptance is still required. Not deployed to GitHub Pages.\n' +
+  '\n' +
+  'Phase 3.12 adds deployment-readiness checks and repairs stale service-worker cache-version assertions in earlier phase test files. See UAT-CHECKLIST-GITHUB-PAGES.md for manual acceptance steps.\n' +
+  'Run the complete regression suite with:\n' +
+  '  ./run-all-tests.sh\n'
+
+    at /mnt/data/pl_candidate18/phase3-12-tests.js:22:67
+    at test (/mnt/data/pl_candidate18/phase3-12-tests.js:8:27)
+    at Object.<anonymous> (/mnt/data/pl_candidate18/phase3-12-tests.js:22:1)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Pocket Ledger V1.8 – Weekly Boss Foundation Candidate 18\n' +
+    '\n' +
+    'Based on Candidate 17. Phase 3.11 adds end-to-end integration regression checks across weekly hunt history, badge collection, monster discovery, grade milestones, period summaries, cross-navigation, and read-only integrity auditing.\n' +
+    '\n' +
+    'No financial engine, transaction, credit-card, refund, budget, recurring transaction, or boss-damage calculation changes were made. No new Local Storage keys or persisted fields were added.\n' +
+    '\n' +
+    'Run tests:\n' +
+    '  node phase1a-tests.js\n' +
+    '  node phase1b1c-tests.js\n' +
+    '  node weekly-boss-tests.js\n' +
+    '  node phase3-5-tests.js\n' +
+    '  node phase3-6-tests.js\n' +
+    '  node phase3-7-tests.js\n' +
+    '  node phase3-8-tests.js\n' +
+    '  node phase3-9-tests.js\n' +
+    '  node phase3-10-tests.js\n' +
+    '  node phase3-11-tests.js\n' +
+    '\n' +
+    'Browser/mobile acceptance is still required. Not deployed to GitHub Pages.\n' +
+    '\n' +
+    'Phase 3.12 adds deployment-readiness checks and repairs stale service-worker cache-version assertions in earlier phase test files. See UAT-CHECKLIST-GITHUB-PAGES.md for manual acceptance steps.\n' +
+    'Run the complete regression suite with:\n' +
+    '  ./run-all-tests.sh\n',
+  expected: /phase3-12-tests\.js/,
+  operator: 'match'
+}
+
+Node.js v22.16.0

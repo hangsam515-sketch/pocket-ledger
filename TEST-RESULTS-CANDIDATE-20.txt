@@ -1,0 +1,24 @@
+Pocket Ledger V1.8 Candidate 20 – Automated test results
+
+Phase 1A: 8 passed, 0 failed
+Phase 1B/1C: 31 passed, 0 failed
+Weekly Boss core: 26 passed, 0 failed
+Weekly Boss visual: 5 passed, 0 failed
+Victory Summary: 4 passed, 0 failed
+Archive outcomes: 6 passed, 0 failed
+Source and badge details: 9 passed, 0 failed
+History search/filter/detail: 9 passed, 0 failed
+Phase 3.5: 13 passed, 0 failed
+Phase 3.6: 12 passed, 0 failed
+Phase 3.7: 10 passed, 0 failed
+Phase 3.8: 15 passed, 0 failed
+Phase 3.9: 10 passed, 0 failed
+Phase 3.10: 12 passed, 0 failed
+Phase 3.11: 16 passed, 0 failed
+Phase 3.12 readiness regression: 9 passed, 0 failed
+Phase 3.13 deployment/browser readiness: 10 passed, 0 failed
+
+JavaScript source checks and manifest JSON validation: passed.
+ZIP integrity: validated after packaging.
+
+Browser execution note: headless Chromium was attempted locally but timed out without DOM output. No browser-rendering or mobile acceptance is claimed. Use the included UAT checklist and browser-console smoke script after GitHub Pages deployment.

@@ -1,0 +1,27 @@
+const fs=require('fs'),assert=require('assert');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const start=html.indexOf('function bossWeek('),end=html.indexOf('function renderWeeklyBoss(',start);
+assert(start>=0&&end>start,'Weekly Boss module exists');
+let missionData={weeklyBoss:{current:null,history:[]}};
+function today(){return '2026-12-30'} function saveMissions(){} function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+eval(html.slice(start,end)+'\n;globalThis.__p310={weeklyBadgeGrade,weeklyBadgeGradeStats,weeklyBossPeriodStatsPanel,weeklyBadgeCollectionPanel,weeklyMonsterCodexPanel,weeklyBossIntegrityAudit};');
+const x=globalThis.__p310;
+assert.equal(x.weeklyBadgeGrade(1).key,'first-mark','first win grade');
+assert.equal(x.weeklyBadgeGrade(2).key,'veteran','veteran threshold');
+assert.equal(x.weeklyBadgeGrade(4).key,'champion','champion threshold');
+assert.equal(x.weeklyBadgeGrade(7).key,'legend','legend threshold');
+const badge=x.weeklyBadgeCollectionPanel(),codex=x.weeklyMonsterCodexPanel();
+assert(badge.includes('data-boss-jump="codex"'),'badge detail links to codex');
+assert(codex.includes('data-boss-jump="badge"'),'codex detail links to badge collection');
+assert(badge.includes('data-monster-key=' )&&codex.includes('data-monster-key='),'both views share stable monster keys');
+assert(x.weeklyBossPeriodStatsPanel().includes('Review badge grades'),'period report links to badge grades');
+missionData.weeklyBoss.history=[{id:'a',weekStart:'2026-12-07',status:'victory',badgeStatus:'earned',hp:0,maxHp:1000,events:[{id:'e1',status:'active',baseDamage:100,finalDamage:100,sourceType:'transaction',sourceId:'t1'}]}];
+assert.equal(x.weeklyBossIntegrityAudit().issues.length,0,'valid historic record passes integrity audit');
+missionData.weeklyBoss.history.push({id:'a',weekStart:'2026-12-07',status:'failed',badgeStatus:'earned',hp:20,maxHp:1000,events:[]});
+const audit=x.weeklyBossIntegrityAudit();
+assert(audit.issues.some(v=>v.includes('duplicate boss record ID')),'duplicate record IDs flagged');
+assert(audit.issues.some(v=>v.includes('duplicate weekly record')),'duplicate week records flagged');
+assert(audit.issues.some(v=>v.includes('failed hunt has an earned badge')),'outcome and badge mismatch flagged');
+assert(html.includes('function bindBossCollectionJumps()'),'cross-navigation handler exists');
+assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-20'),'service worker cache bumped');
+console.log('Phase 3.10 Cross Navigation & Long-term Integrity: 12 passed, 0 failed.');

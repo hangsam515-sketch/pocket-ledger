@@ -1,0 +1,24 @@
+const fs=require('fs'),assert=require('assert');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const start=html.indexOf('function bossWeek('),end=html.indexOf('function renderWeeklyBoss(',start);
+assert(start>=0&&end>start,'Weekly Boss module exists');
+let missionData={weeklyBoss:{current:null,history:[]}};
+function today(){return '2026-12-30'} function saveMissions(){} function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+eval(html.slice(start,end)+'\n;globalThis.__p36={WEEKLY_BOSS_ROSTER,bossIdentity,weeklyBossRecords,weeklyBossBadgeCollection,weeklyBadgeCollectionPanel,weeklyMonsterCodexPanel,bossLore,bindBossCollectionFilters};');
+const x=globalThis.__p36;
+assert.equal(x.WEEKLY_BOSS_ROSTER.length,10,'ten monsters retained');
+assert(x.WEEKLY_BOSS_ROSTER.every(m=>typeof m.category==='string'&&m.category),'all monsters have a category');
+const codex=x.weeklyMonsterCodexPanel();
+assert(codex.includes('bossCodexSearch')&&codex.includes('bossCodexCategory')&&codex.includes('bossCodexDiscovery'),'codex search and filters render');
+assert(codex.includes('data-codex-category=')&&codex.includes('data-codex-discovery='),'codex cards expose filter metadata');
+assert(codex.includes('Undiscovered')&&codex.includes('This creature has not yet appeared'),'undiscovered lore remains concealed');
+const badge=x.weeklyBadgeCollectionPanel();
+assert(badge.includes('bossBadgeSearch')&&badge.includes('bossBadgeFilter'),'badge search and earned/locked filter render');
+assert(badge.includes('role="progressbar"')&&badge.includes('aria-valuemax="10"'),'badge completion progress is accessible');
+assert(badge.includes('data-badge-owned=')&&badge.includes('data-badge-search='),'badge cards expose filter metadata');
+assert(html.includes('function bindBossCollectionFilters()'),'collection filter handlers exist');
+assert(html.includes('bindBossCollectionFilters();const search='),'collection filters are bound after weekly boss render');
+assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-20'),'service worker cache version updated');
+assert((html.match(/id="bossCodexSearch"/g)||[]).length===1,'codex search ID unique');
+assert((html.match(/id="bossBadgeSearch"/g)||[]).length===1,'badge search ID unique');
+console.log('Phase 3.6 Codex Search, Category Filters, Badge Completion and Collection Filters: 12 passed, 0 failed.');
