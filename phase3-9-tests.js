@@ -26,5 +26,5 @@ assert.deepEqual(s.years.find(y=>y.period==='2025'),{period:'2025',hunts:1,victo
 assert(x.weeklyBossPeriodStatsPanel().includes('2026'),'yearly table renders');
 assert(x.weeklyBossPeriodStatsPanel().includes('latest six calendar months'),'monthly chart has accessible description');
 assert(x.weeklyBossPeriodStatsPanel().includes('Reversed/revoked victories are excluded'),'exclusion rule disclosed');
-assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-20'),'service worker cache bumped');
+assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-21'),'service worker cache bumped');
 console.log('Phase 3.9 Monthly/Yearly Hunt Statistics: 10 passed, 0 failed.');

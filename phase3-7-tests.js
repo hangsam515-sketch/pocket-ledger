@@ -23,5 +23,5 @@ assert.equal(stats.victories,1,'victory count derives from history');
 assert.equal(stats.groups.find(g=>g.category===m.category).earned,1,'category badge progress derives from records');
 assert(x.weeklyBadgeCollectionPanel().includes('COLLECTION FIELD REPORT'),'field report integrated with badge collection');
 assert(x.weeklyMonsterCodexPanel().includes('data-monster-key='),'codex entries expose stable monster key');
-assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-20'),'service worker cache bumped');
+assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-21'),'service worker cache bumped');
 console.log('Phase 3.7 Collection Field Report, Category Progress and Codex Integration: 10 passed, 0 failed.');

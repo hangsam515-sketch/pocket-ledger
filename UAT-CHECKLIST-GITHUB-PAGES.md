@@ -1,11 +1,11 @@
-# Pocket Ledger V1.8 Candidate 20 – GitHub Pages UAT Checklist
+# Pocket Ledger V1.8 Candidate 21 – GitHub Pages UAT Checklist
 
 ## Before deployment
 - [ ] Export a fresh JSON backup from the current Pocket Ledger instance.
-- [ ] Create/use a separate GitHub repository for Candidate 20.
+- [ ] Create/use a separate GitHub repository for Candidate 21.
 - [ ] Use a separate Chrome/Edge browser profile for testing. A different repository under the same `github.io` origin may share browser storage; do not assume it is isolated.
 - [ ] Extract the ZIP so `index.html`, `manifest.json`, `service-worker.js`, and `icons/` are at the repository root.
-- [ ] Confirm the deployed commit contains Candidate 20's service-worker cache identifier.
+- [ ] Confirm the deployed commit contains Candidate 21's service-worker cache identifier.
 
 ## First-load and navigation
 - [ ] Open the GitHub Pages URL and confirm the app loads without console errors.
@@ -39,7 +39,7 @@
 ## PWA and update lifecycle
 - [ ] Install/Add to Home Screen is available where supported.
 - [ ] Launch the installed app and confirm the correct icon/name.
-- [ ] Reload online and confirm the latest Candidate 20 is served.
+- [ ] Reload online and confirm the latest Candidate 21 is served.
 - [ ] Test offline launch after a successful online load.
 - [ ] Publish a later test cache version and confirm update activation/refresh behaviour.
 - [ ] Confirm old caches are cleaned without affecting unrelated origins.
@@ -54,11 +54,11 @@
 ## Sign-off
 - [ ] Record device/browser and test date.
 - [ ] Record any failed steps with screenshots and console errors.
-- [ ] Keep Candidate 20 as UAT only until all critical financial and data-integrity tests pass.
+- [ ] Keep Candidate 21 as UAT only until all critical financial and data-integrity tests pass.
 - [ ] Do not import production data into a test build unless a verified backup and rollback plan exist.
 
-## Candidate 20 read-only smoke test
+## Candidate 21 read-only smoke test
 - [ ] After the page has loaded, paste `BROWSER-CONSOLE-SMOKE-TEST.js` into DevTools Console.
 - [ ] Review each PASS/CHECK row; investigate any CHECK before proceeding.
-- [ ] Confirm the service-worker cache list includes `pocket-ledger-v1-8-weekly-boss-candidate-20` after the service worker activates.
+- [ ] Confirm the service-worker cache list includes `pocket-ledger-v1-8-weekly-boss-candidate-21` after the service worker activates.
 - [ ] Record viewport dimensions and any horizontal overflow result.

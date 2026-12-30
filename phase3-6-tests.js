@@ -18,7 +18,7 @@ assert(badge.includes('role="progressbar"')&&badge.includes('aria-valuemax="10"'
 assert(badge.includes('data-badge-owned=')&&badge.includes('data-badge-search='),'badge cards expose filter metadata');
 assert(html.includes('function bindBossCollectionFilters()'),'collection filter handlers exist');
 assert(html.includes('bindBossCollectionFilters();const search='),'collection filters are bound after weekly boss render');
-assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-20'),'service worker cache version updated');
+assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-21'),'service worker cache version updated');
 assert((html.match(/id="bossCodexSearch"/g)||[]).length===1,'codex search ID unique');
 assert((html.match(/id="bossBadgeSearch"/g)||[]).length===1,'badge search ID unique');
 console.log('Phase 3.6 Codex Search, Category Filters, Badge Completion and Collection Filters: 12 passed, 0 failed.');

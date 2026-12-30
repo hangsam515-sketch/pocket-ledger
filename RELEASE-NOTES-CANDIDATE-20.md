@@ -1,7 +1,7 @@
-# Pocket Ledger V1.8 Candidate 20
+# Pocket Ledger V1.8 Candidate 21
 
 ## Phase 3.13 – Browser/PWA Acceptance Preparation
-- Service-worker cache identifier advanced to Candidate 20.
+- Service-worker cache identifier advanced to Candidate 21.
 - Added ten deployment-readiness source checks.
 - Added a read-only browser-console smoke test for post-deployment checks.
 - Updated GitHub Pages UAT checklist and README.
