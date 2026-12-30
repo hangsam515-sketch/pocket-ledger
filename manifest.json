@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Pocket Ledger - Personal Finance",
   "short_name": "Pocket Ledger",
-  "description": "Personal finance tracker with immutable month-end settlements, RPG quests and character progression.",
+  "description": "Personal finance tracker with immutable month-end settlement history and RPG quests.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
