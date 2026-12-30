@@ -9,5 +9,5 @@ const checks=[
  ['monthly and yearly performance is collapsible',()=>assert(h.includes('<summary>HUNT PERFORMANCE · MONTHLY & YEARLY</summary>'))],
  ['monster codex is collapsible',()=>assert(h.includes('<summary>WEEKLY MONSTER CODEX'))],
  ['cross-navigation opens parent accordion',()=>assert(h.includes('const accordion=target.closest(".boss-accordion");if(accordion)accordion.open=true'))],
- ['service worker uses Candidate 21 cache',()=>assert(sw.includes('pocket-ledger-v1-8-weekly-boss-candidate-21'))]
+ ['service worker uses Candidate 22 cache',()=>assert(sw.includes('pocket-ledger-v1-8-weekly-boss-candidate-22'))]
 ];for(const [name,fn] of checks){fn();console.log('PASS',name)}console.log(`Phase 3.14: ${checks.length} passed, 0 failed.`);

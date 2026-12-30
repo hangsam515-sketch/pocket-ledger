@@ -25,5 +25,5 @@ missionData.weeklyBoss.current={id:'bad',weekStart:'bad-date',maxHp:1000,hp:1200
 audit=x.weeklyBossIntegrityAudit();assert(audit.issues.some(v=>v.includes('invalid week start')),'invalid week date detected');assert(audit.issues.some(v=>v.includes('HP outside valid range')),'invalid HP range detected');
 assert(html.includes('function weeklyBossIntegrityAudit()'),'integrity checker exists');
 assert(html.includes('boss-detail-card[open]'),'expanded detail card has visual state');
-assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-21'),'service worker cache version updated');
+assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-22'),'service worker cache version updated');
 console.log('Phase 3.5 Codex, Badge Detail and Data Integrity: 13 passed, 0 failed.');

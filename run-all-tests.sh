@@ -14,7 +14,8 @@ for test_file in \
   phase3-11-tests.js \
   phase3-12-tests.js \
   phase3-13-tests.js \
-  phase3-14-tests.js; do
+  phase3-14-tests.js \
+  phase3-15-tests.js; do
   echo "===== $test_file ====="
   node "$test_file"
 done

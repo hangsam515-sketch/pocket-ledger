@@ -23,5 +23,5 @@ assert(audit.issues.some(v=>v.includes('duplicate boss record ID')),'duplicate r
 assert(audit.issues.some(v=>v.includes('duplicate weekly record')),'duplicate week records flagged');
 assert(audit.issues.some(v=>v.includes('failed hunt has an earned badge')),'outcome and badge mismatch flagged');
 assert(html.includes('function bindBossCollectionJumps()'),'cross-navigation handler exists');
-assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-21'),'service worker cache bumped');
+assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-22'),'service worker cache bumped');
 console.log('Phase 3.10 Cross Navigation & Long-term Integrity: 12 passed, 0 failed.');

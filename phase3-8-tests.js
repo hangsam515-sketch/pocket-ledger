@@ -26,5 +26,5 @@ missionData.weeklyBoss.history=matching.map((date,i)=>({id:'win'+i,weekStart:dat
 assert.equal(x.bossBadgeDetail(monster).count,matching.length,'grade source is recorded earned victories');
 assert.equal(x.weeklyBadgeGrade(x.bossBadgeDetail(monster).count).key,matching.length>=7?'legend':matching.length>=4?'champion':matching.length>=2?'veteran':'first-mark');
 assert.equal(x.weeklyBadgeGradeStats().locked,9,'unearned monsters remain locked');
-assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-21'),'service worker cache version updated');
+assert(fs.readFileSync(__dirname+'/service-worker.js','utf8').includes('candidate-22'),'service worker cache version updated');
 console.log('Phase 3.8 Badge Display Grades, Milestone Summary and Data Derivation: 15 passed, 0 failed.');
